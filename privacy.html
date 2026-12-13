@@ -2,7 +2,6 @@
 <html
   lang="en"
   data-lang="en"
-  data-theme="dark"
   data-title-en="Privacy Policy — TomoSeek"
   data-title-zh="隐私政策 — TomoSeek 探明"
 >
@@ -14,7 +13,7 @@
       name="description"
       content="Privacy Policy for TomoSeek (tomoseek.com) and its digital products."
     />
-    <meta name="theme-color" content="#030917" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TomoSeek" />
     <meta property="og:title" content="Privacy Policy — TomoSeek" />
@@ -31,8 +30,6 @@
         var h = document.documentElement;
         h.classList.add("js");
         try {
-          var th = localStorage.getItem("tomoseek-theme");
-          if (th === "light" || th === "dark") h.dataset.theme = th;
           var s = localStorage.getItem("tomoseek-lang");
           var zh =
             s === "zh" ||
@@ -80,11 +77,11 @@
               rx="11.6"
               ry="4.8"
               transform="rotate(-28 16 16)"
-              stroke="var(--brand-orbit)"
+              stroke="#0066FF"
               stroke-width="1.9"
             />
             <circle cx="16" cy="16" r="1.9" fill="currentColor" />
-            <circle cx="26.24" cy="10.56" r="2.6" fill="var(--brand-beacon)" />
+            <circle cx="26.24" cy="10.56" r="2.6" fill="#00A699" />
           </svg>
           <span>TomoSeek</span>
         </a>
@@ -121,6 +118,7 @@
             <button type="button" data-set-lang="en" lang="en" aria-pressed="true">
               EN
             </button>
+            <span class="lang-sep" aria-hidden="true">/</span>
             <button
               type="button"
               data-set-lang="zh"
@@ -130,30 +128,6 @@
               中
             </button>
           </div>
-          <button
-            class="theme-btn"
-            type="button"
-            data-theme-toggle
-            aria-label="Switch to light mode"
-          >
-            <svg class="icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-              <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6" />
-              <path
-                d="M10 2.5v2m0 11v2m7.5-7.5h-2m-11 0h-2m12.8-5.3-1.4 1.4m-7.8 7.8-1.4 1.4m0-10.6 1.4 1.4m7.8 7.8 1.4 1.4"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-              />
-            </svg>
-            <svg class="icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-              <path
-                d="M15.6 12.6A6.5 6.5 0 0 1 7.4 4.4a6.6 6.6 0 1 0 8.2 8.2Z"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
           <button
             class="menu-btn"
             type="button"
@@ -178,9 +152,9 @@
     <main id="main" tabindex="-1">
       <section class="page-hero">
         <div class="wrap">
-          <p class="eyebrow">
-            <span data-en>Legal / Privacy</span>
-            <span data-zh>法律与合规 / 隐私政策</span>
+          <p class="page-eyebrow">
+            <span data-en>Legal</span>
+            <span data-zh>法律与合规</span>
           </p>
           <h1>
             <span data-en>Privacy Policy</span>
@@ -247,7 +221,7 @@
                   published under the TomoSeek brand.
                 </span>
                 <span data-zh>
-                  TomoSeek（“我们”）高度重视你的隐私。本隐私政策说明你在浏览 tomoseek.com、通过邮件与我们联系或使用 TomoSeek 品牌旗下服务时，相关信息的处理方式。
+                  TomoSeek（“我们”）重视你的隐私。本隐私政策说明你在浏览 tomoseek.com、通过邮件与我们联系或使用 TomoSeek 品牌旗下服务时，相关信息的处理方式。
                 </span>
               </p>
             </article>
@@ -270,14 +244,13 @@
               </p>
               <p>
                 <span data-en>
-                  To remember your chosen display language and theme, the site
-                  stores only local preference keys (<code>tomoseek-lang</code>
-                  and <code>tomoseek-theme</code>) in your browser’s
-                  <code>localStorage</code>. These values remain strictly on
-                  your device.
+                  To remember your chosen display language, the site stores a
+                  single local preference key (<code>tomoseek-lang</code>) in
+                  your browser’s <code>localStorage</code>. This value remains
+                  strictly on your device.
                 </span>
                 <span data-zh>
-                  为了记住你选择的界面语言与明暗主题，网站仅在你的浏览器本地 <code>localStorage</code> 中保存两条偏好键值（<code>tomoseek-lang</code> 与 <code>tomoseek-theme</code>），仅留存在你的本地设备中。
+                  为了记住你选择的界面语言，网站仅在你的浏览器本地 <code>localStorage</code> 中保存一条语言偏好键值（<code>tomoseek-lang</code>），仅留存在你的本地设备中。
                 </span>
               </p>
               <p>
@@ -362,80 +335,78 @@
       </section>
     </main>
 
-    <div class="site-footer-vessel">
-      <footer class="site-footer">
-        <div class="wrap">
-          <div class="footer-grid">
-            <div>
-              <a class="footer-brand" href="/">
-                <svg
-                  class="brand-icon"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M 26.94 12.45 A 11.5 11.5 0 1 1 19.55 5.06"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                  />
-                  <ellipse
-                    cx="16"
-                    cy="16"
-                    rx="11.6"
-                    ry="4.8"
-                    transform="rotate(-28 16 16)"
-                    stroke="#3B8BFF"
-                    stroke-width="1.9"
-                  />
-                  <circle cx="16" cy="16" r="1.9" fill="currentColor" />
-                  <circle cx="26.24" cy="10.56" r="2.6" fill="#00E5CC" />
-                </svg>
-                <span>TomoSeek</span>
-              </a>
-              <p class="footer-copy">
-                <span data-en>Bring tomorrow into today.</span>
-                <span data-zh>把明天带进今天。</span>
-              </p>
-            </div>
-
-            <div class="footer-col">
-              <h4><span data-en>Navigate</span><span data-zh>导航</span></h4>
-              <a href="/#products">
-                <span data-en>Products</span><span data-zh>产品</span>
-              </a>
-              <a href="/#approach">
-                <span data-en>Approach</span><span data-zh>理念</span>
-              </a>
-              <a href="/about.html">
-                <span data-en>About</span><span data-zh>关于</span>
-              </a>
-            </div>
-
-            <div class="footer-col">
-              <h4><span data-en>Resources</span><span data-zh>支持与合规</span></h4>
-              <a href="/support.html">
-                <span data-en>Support</span><span data-zh>技术支持</span>
-              </a>
-              <a href="/privacy.html" aria-current="page">
-                <span data-en>Privacy Policy</span><span data-zh>隐私政策</span>
-              </a>
-              <a href="mailto:hello@tomoseek.com">hello@tomoseek.com</a>
-            </div>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="footer-brand" href="/">
+              <svg
+                class="brand-icon"
+                viewBox="0 0 32 32"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M 26.94 12.45 A 11.5 11.5 0 1 1 19.55 5.06"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <ellipse
+                  cx="16"
+                  cy="16"
+                  rx="11.6"
+                  ry="4.8"
+                  transform="rotate(-28 16 16)"
+                  stroke="#0066FF"
+                  stroke-width="1.9"
+                />
+                <circle cx="16" cy="16" r="1.9" fill="currentColor" />
+                <circle cx="26.24" cy="10.56" r="2.6" fill="#00A699" />
+              </svg>
+              <span>TomoSeek</span>
+            </a>
+            <p class="footer-copy">
+              <span data-en>Bring tomorrow into today.</span>
+              <span data-zh>把明天带进今天。</span>
+            </p>
           </div>
 
-          <div class="footer-bottom">
-            <span>
-              <span data-en>© <span data-year>2026</span> TomoSeek. All rights reserved.</span>
-              <span data-zh>© <span data-year>2026</span> TomoSeek 保留所有权利。</span>
-            </span>
-            <span class="footer-domain">tomoseek.com</span>
+          <div class="footer-col">
+            <h4><span data-en>Navigate</span><span data-zh>导航</span></h4>
+            <a href="/#products">
+              <span data-en>Products</span><span data-zh>产品</span>
+            </a>
+            <a href="/#approach">
+              <span data-en>Approach</span><span data-zh>理念</span>
+            </a>
+            <a href="/about.html">
+              <span data-en>About</span><span data-zh>关于</span>
+            </a>
+          </div>
+
+          <div class="footer-col">
+            <h4><span data-en>Resources</span><span data-zh>支持与合规</span></h4>
+            <a href="/support.html">
+              <span data-en>Support</span><span data-zh>技术支持</span>
+            </a>
+            <a href="/privacy.html" aria-current="page">
+              <span data-en>Privacy Policy</span><span data-zh>隐私政策</span>
+            </a>
+            <a href="mailto:hello@tomoseek.com">hello@tomoseek.com</a>
           </div>
         </div>
-      </footer>
-    </div>
+
+        <div class="footer-bottom">
+          <span>
+            <span data-en>© <span data-year>2026</span> TomoSeek. All rights reserved.</span>
+            <span data-zh>© <span data-year>2026</span> TomoSeek 保留所有权利。</span>
+          </span>
+          <span class="footer-domain">tomoseek.com</span>
+        </div>
+      </div>
+    </footer>
 
     <script src="/js/main.js"></script>
   </body>

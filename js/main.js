@@ -1,7 +1,6 @@
 (() => {
   const html = document.documentElement;
   const LANG_KEY = "tomoseek-lang";
-  const THEME_KEY = "tomoseek-theme";
 
   function storageGet(key) {
     try {
@@ -23,16 +22,11 @@
     return html.dataset.lang === "zh" ? "zh" : "en";
   }
 
-  function currentTheme() {
-    return html.dataset.theme === "light" ? "light" : "dark";
-  }
-
   // =========================================================================
-  // 1. Declarative Bilingual + Theme Synchronization
+  // 1. Declarative Bilingual Engine
   // =========================================================================
   const nav = document.querySelector(".nav");
   const menuBtn = document.querySelector("[data-menu]");
-  const themeBtn = document.querySelector("[data-theme-toggle]");
 
   function syncMenuAria() {
     if (!menuBtn || !nav) return;
@@ -47,32 +41,6 @@
         ? menuBtn.getAttribute("data-aria-open-zh") || "打开菜单"
         : menuBtn.getAttribute("data-aria-open-en") || "Open menu";
     menuBtn.setAttribute("aria-label", label);
-  }
-
-  function syncThemeAria() {
-    if (!themeBtn) return;
-    const zh = currentLang() === "zh";
-    const isLight = currentTheme() === "light";
-    const label = isLight
-      ? zh
-        ? "切换深空暗色模式"
-        : "Switch to dark mode"
-      : zh
-        ? "切换浅色模式"
-        : "Switch to light mode";
-    themeBtn.setAttribute("aria-label", label);
-    themeBtn.setAttribute("title", label);
-  }
-
-  function applyTheme(theme, persist) {
-    const next = theme === "light" ? "light" : "dark";
-    html.dataset.theme = next;
-    if (persist) storageSet(THEME_KEY, next);
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute("content", next === "light" ? "#FFFFFF" : "#030917");
-    }
-    syncThemeAria();
   }
 
   function applyLang(lang, persist) {
@@ -103,16 +71,12 @@
     });
 
     syncMenuAria();
-    syncThemeAria();
   }
 
-  const storedTheme = storageGet(THEME_KEY);
-  applyTheme(storedTheme === "light" ? "light" : html.dataset.theme || "dark", false);
-
-  const storedLang = storageGet(LANG_KEY);
+  const stored = storageGet(LANG_KEY);
   const initialLang =
-    storedLang === "zh" || storedLang === "en"
-      ? storedLang
+    stored === "zh" || stored === "en"
+      ? stored
       : html.dataset.lang === "zh"
         ? "zh"
         : (navigator.language || "").toLowerCase().startsWith("zh")
@@ -129,14 +93,8 @@
     });
   });
 
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      applyTheme(currentTheme() === "light" ? "dark" : "light", true);
-    });
-  }
-
   // =========================================================================
-  // 2. Footer Year Calibration & Sticky Header
+  // 2. Year Calibration & Sticky Header
   // =========================================================================
   const year = String(new Date().getFullYear());
   document.querySelectorAll("[data-year]").forEach((node) => {
@@ -189,27 +147,7 @@
   }
 
   // =========================================================================
-  // 4. Spotlight Mouse-Tracking Cards (Linear / Vercel feel)
-  // =========================================================================
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (finePointer && !prefersReduced) {
-    document.addEventListener(
-      "pointermove",
-      (e) => {
-        const card = e.target.closest(".tech-card");
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
-        card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
-      },
-      { passive: true }
-    );
-  }
-
-  // =========================================================================
-  // 5. Smooth Focus for #notify & Copy Email Toast
+  // 4. Smooth Focus for #notify & Copy Email Toast
   // =========================================================================
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-focus-notify]");
@@ -304,293 +242,170 @@
   });
 
   // =========================================================================
-  // 6. 60fps 3D-Projected Celestial Orbital Engine (Hero Canvas)
+  // 5. Widescreen Optical Orbital Horizon Canvas (Pure Light & Geometry)
   // =========================================================================
-  const canvas = document.getElementById("orbit-canvas");
+  const canvas = document.getElementById("horizon-canvas");
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext("2d");
     const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-    let width = 460;
-    let height = 460;
+    let w = 1120;
+    let h = 490;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let rafId = null;
     let inView = true;
     let startTime = null;
     let elapsed = 0;
 
-    // Smooth gyroscope tilt following cursor inside hero
-    let targetTiltX = 0;
-    let targetTiltY = 0;
-    let tiltX = 0;
-    let tiltY = 0;
+    // Subtle organic pointer light drift along horizon
+    let targetShift = 0;
+    let currentShift = 0;
 
-    // Deterministic ambient 3D particles
-    const particles = [];
-    for (let i = 0; i < 48; i++) {
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / 48);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const rad = 0.62 + (i % 5) * 0.095;
-      particles.push({
-        x: rad * Math.sin(phi) * Math.cos(theta),
-        y: rad * Math.sin(phi) * Math.sin(theta),
-        z: rad * Math.cos(phi),
-        size: 1 + (i % 3) * 0.45,
-        cyan: i % 4 === 0,
-      });
-    }
-
-    function resizeCanvas() {
+    function resize() {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width) return;
-      width = rect.width;
-      height = rect.height;
+      w = rect.width;
+      h = rect.height;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (reduceMq.matches || rafId === null) renderFrame(elapsed);
+      if (reduceMq.matches || rafId === null) draw(elapsed);
     }
 
-    function rotate3D(p, rx, ry, rz) {
-      let { x, y, z } = p;
-      // Rotate X
-      const cx = Math.cos(rx), sx = Math.sin(rx);
-      let y1 = y * cx - z * sx;
-      let z1 = y * sx + z * cx;
-      // Rotate Y
-      const cy = Math.cos(ry), sy = Math.sin(ry);
-      let x2 = x * cy + z1 * sy;
-      let z2 = -x * sy + z1 * cy;
-      // Rotate Z
-      const cz = Math.cos(rz), sz = Math.sin(rz);
-      let x3 = x2 * cz - y1 * sz;
-      let y3 = x2 * sz + y1 * cz;
-      return { x: x3, y: y3, z: z2 };
-    }
+    function draw(ms) {
+      const t = ms * 0.001;
+      currentShift += (targetShift - currentShift) * 0.04;
 
-    function project(p, scale, halfW, halfH) {
-      const focal = 3.2;
-      const persp = focal / (focal - p.z);
-      return {
-        x: halfW + p.x * scale * persp,
-        y: halfH + p.y * scale * persp,
-        z: p.z,
-        s: persp,
-      };
-    }
+      // 1. Deep Space Silk Base (#071A45 -> #030B1F)
+      const bgGrad = ctx.createLinearGradient(0, 0, w * 0.8, h);
+      bgGrad.addColorStop(0, "#051230");
+      bgGrad.addColorStop(0.55, "#071A45");
+      bgGrad.addColorStop(1, "#030A1C");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
 
-    function drawOrbitRing(radius, rx, ry, rz, color, lineWidth, isFront, scale, halfW, halfH, dashed) {
-      const steps = 128;
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = lineWidth;
-      if (dashed) ctx.setLineDash([4, 6]);
-      ctx.beginPath();
-      let drawing = false;
-      for (let i = 0; i <= steps; i++) {
-        const a = (i / steps) * Math.PI * 2;
-        const p3 = rotate3D({ x: Math.cos(a) * radius, y: 0, z: Math.sin(a) * radius }, rx, ry, rz);
-        const matchSide = isFront ? p3.z >= 0 : p3.z < 0;
-        const p2 = project(p3, scale, halfW, halfH);
-        if (matchSide) {
-          if (!drawing) {
-            ctx.moveTo(p2.x, p2.y);
-            drawing = true;
-          } else {
-            ctx.lineTo(p2.x, p2.y);
-          }
-        } else {
-          drawing = false;
-        }
-      }
-      ctx.stroke();
-      ctx.restore();
-    }
+      // Giant planetary limb geometry positioned beneath canvas
+      const cx = w * (0.52 + currentShift * 0.08);
+      const R = Math.max(w, h) * 1.18;
+      const cy = h * 0.72 + R;
 
-    function drawBeaconWithTrail(radius, angle, rx, ry, rz, colorRgb, coreColor, scale, halfW, halfH, isFront) {
-      const trailSteps = 22;
-      const trailSpan = 0.72;
-      for (let i = trailSteps; i >= 1; i--) {
-        const frac = i / trailSteps;
-        const a0 = angle - frac * trailSpan;
-        const a1 = angle - ((i - 1) / trailSteps) * trailSpan;
-        const p0 = rotate3D({ x: Math.cos(a0) * radius, y: 0, z: Math.sin(a0) * radius }, rx, ry, rz);
-        const p1 = rotate3D({ x: Math.cos(a1) * radius, y: 0, z: Math.sin(a1) * radius }, rx, ry, rz);
-        if ((isFront && p1.z < 0) || (!isFront && p1.z >= 0)) continue;
-        const s0 = project(p0, scale, halfW, halfH);
-        const s1 = project(p1, scale, halfW, halfH);
+      // 2. Dawn Light Bloom breaking over the horizon ("Bring tomorrow into today")
+      const dawnAngle = -Math.PI / 2 + Math.sin(t * 0.22) * 0.1 + currentShift * 0.18;
+      const dx = cx + Math.cos(dawnAngle) * R;
+      const dy = cy + Math.sin(dawnAngle) * R;
+
+      const outerBloom = ctx.createRadialGradient(dx, dy, 0, dx, dy, w * 0.56);
+      outerBloom.addColorStop(0, "rgba(0, 229, 204, 0.26)");
+      outerBloom.addColorStop(0.24, "rgba(0, 102, 255, 0.34)");
+      outerBloom.addColorStop(0.58, "rgba(0, 102, 255, 0.08)");
+      outerBloom.addColorStop(1, "rgba(7, 26, 69, 0)");
+      ctx.fillStyle = outerBloom;
+      ctx.fillRect(0, 0, w, h);
+
+      // 3. Concentric Precision Celestial Arcs (ultra-fine gallery hairlines)
+      const arcOffsets = [0, 44, 108, 192];
+      arcOffsets.forEach((offset, idx) => {
         ctx.beginPath();
-        ctx.moveTo(s0.x, s0.y);
-        ctx.lineTo(s1.x, s1.y);
-        ctx.strokeStyle = `rgba(${colorRgb}, ${((1 - frac) * 0.75).toFixed(3)})`;
-        ctx.lineWidth = (1 - frac * 0.65) * 2.6 * s1.s;
+        ctx.arc(cx, cy, R + offset, -Math.PI * 0.85, -Math.PI * 0.15);
+        if (idx === 0) {
+          // Razor-sharp illuminated horizon rim
+          const rimGrad = ctx.createLinearGradient(dx - w * 0.42, dy, dx + w * 0.42, dy);
+          rimGrad.addColorStop(0, "rgba(0, 102, 255, 0.05)");
+          rimGrad.addColorStop(0.32, "rgba(0, 102, 255, 0.75)");
+          rimGrad.addColorStop(0.5, "rgba(0, 229, 204, 0.98)");
+          rimGrad.addColorStop(0.68, "rgba(0, 102, 255, 0.75)");
+          rimGrad.addColorStop(1, "rgba(0, 102, 255, 0.05)");
+          ctx.strokeStyle = rimGrad;
+          ctx.lineWidth = 1.6;
+        } else {
+          ctx.strokeStyle = `rgba(180, 212, 255, ${(0.15 - idx * 0.032).toFixed(3)})`;
+          ctx.lineWidth = 1;
+        }
+        ctx.stroke();
+      });
+
+      // 4. Sweeping -28deg Signature Ecliptic Curve across the canvas
+      ctx.save();
+      ctx.translate(w * 0.5, h * 0.54);
+      ctx.rotate((-18 * Math.PI) / 180);
+      const rx = w * 0.48;
+      const ry = h * 0.42;
+
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(140, 190, 255, 0.2)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Luminous transit beacon gliding smoothly along the ecliptic arc
+      const bAngle = -0.58 + t * 0.22;
+      const bx = Math.cos(bAngle) * rx;
+      const by = Math.sin(bAngle) * ry;
+
+      // Delicate fading orbital light wake
+      for (let i = 18; i >= 1; i--) {
+        const frac = i / 18;
+        const a0 = bAngle - frac * 0.46;
+        const a1 = bAngle - ((i - 1) / 18) * 0.46;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a0) * rx, Math.sin(a0) * ry);
+        ctx.lineTo(Math.cos(a1) * rx, Math.sin(a1) * ry);
+        ctx.strokeStyle = `rgba(0, 229, 204, ${((1 - frac) * 0.7).toFixed(3)})`;
+        ctx.lineWidth = (1 - frac * 0.7) * 2.2;
         ctx.lineCap = "round";
         ctx.stroke();
       }
 
-      const head3 = rotate3D({ x: Math.cos(angle) * radius, y: 0, z: Math.sin(angle) * radius }, rx, ry, rz);
-      if ((isFront && head3.z < 0) || (!isFront && head3.z >= 0)) return;
-      const head2 = project(head3, scale, halfW, halfH);
-      const r = 4.6 * head2.s;
-
-      const glow = ctx.createRadialGradient(head2.x, head2.y, 0, head2.x, head2.y, r * 4.2);
-      glow.addColorStop(0, `rgba(${colorRgb}, 0.7)`);
-      glow.addColorStop(0.4, `rgba(${colorRgb}, 0.22)`);
-      glow.addColorStop(1, `rgba(${colorRgb}, 0)`);
-      ctx.fillStyle = glow;
+      const bGlow = ctx.createRadialGradient(bx, by, 0, bx, by, 26);
+      bGlow.addColorStop(0, "rgba(0, 229, 204, 0.85)");
+      bGlow.addColorStop(0.35, "rgba(0, 102, 255, 0.35)");
+      bGlow.addColorStop(1, "rgba(0, 102, 255, 0)");
+      ctx.fillStyle = bGlow;
       ctx.beginPath();
-      ctx.arc(head2.x, head2.y, r * 4.2, 0, Math.PI * 2);
+      ctx.arc(bx, by, 26, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = coreColor;
+      ctx.fillStyle = "#FFFFFF";
       ctx.beginPath();
-      ctx.arc(head2.x, head2.y, r, 0, Math.PI * 2);
+      ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
       ctx.fill();
-    }
+      ctx.restore();
 
-    function renderFrame(ms) {
-      const t = ms * 0.001;
-      const isLight = currentTheme() === "light";
-      const halfW = width * 0.5;
-      const halfH = height * 0.5;
-      const scale = Math.min(width, height) * 0.39;
-
-      // Damped gyroscope smoothing
-      tiltX += (targetTiltX - tiltX) * 0.06;
-      tiltY += (targetTiltY - tiltY) * 0.06;
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Orbit plane angles (classic TomoSeek -28deg signature + counter-ring)
-      const rx1 = 1.12 + tiltY * 0.28;
-      const ry1 = tiltX * 0.32;
-      const rz1 = -0.49;
-
-      const rx2 = 0.68 - tiltY * 0.22;
-      const ry2 = 0.52 + tiltX * 0.26;
-      const rz2 = 0.62;
-
-      const rx3 = 1.48 + tiltY * 0.14;
-      const ry3 = -0.3 + tiltX * 0.16;
-      const rz3 = -0.14;
-
-      const a1 = -0.35 + t * 0.52;
-      const a2 = 2.15 - t * 0.36;
-      const a3 = 0.9 + t * 0.24;
-
-      // 1. Back hemisphere particles
-      const spinY = t * 0.09 + tiltX * 0.35;
-      particles.forEach((pt) => {
-        const rp = rotate3D(pt, tiltY * 0.22, spinY, 0);
-        if (rp.z >= 0) return;
-        const p2 = project(rp, scale, halfW, halfH);
-        const alpha = (isLight ? 0.22 : 0.35) * Math.max(0.2, (rp.z + 1.2) / 1.5);
-        ctx.fillStyle = pt.cyan
-          ? `rgba(0, ${isLight ? "166, 153" : "229, 204"}, ${alpha.toFixed(3)})`
-          : `rgba(${isLight ? "7, 26, 69" : "150, 195, 255"}, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(p2.x, p2.y, pt.size * p2.s, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // 2. Back halves of 3D rings & beacons
-      drawOrbitRing(1.06, rx3, ry3, rz3, isLight ? "rgba(7,26,69,0.12)" : "rgba(120,170,255,0.16)", 1, false, scale, halfW, halfH, true);
-      drawOrbitRing(0.94, rx1, ry1, rz1, isLight ? "rgba(0,102,255,0.28)" : "rgba(59,139,255,0.34)", 1.5, false, scale, halfW, halfH, false);
-      drawOrbitRing(0.74, rx2, ry2, rz2, isLight ? "rgba(0,166,153,0.28)" : "rgba(0,229,204,0.28)", 1.25, false, scale, halfW, halfH, false);
-
-      drawBeaconWithTrail(0.94, a1, rx1, ry1, rz1, "0, 102, 255", "#7AB8FF", scale, halfW, halfH, false);
-      drawBeaconWithTrail(0.74, a2, rx2, ry2, rz2, "0, 229, 204", "#00E5CC", scale, halfW, halfH, false);
-      drawBeaconWithTrail(1.06, a3, rx3, ry3, rz3, "77, 156, 255", "#B8D6FF", scale, halfW, halfH, false);
-
-      // 3. Central Volumetric Core + Precision Meridian Sphere
-      const coreR = scale * 0.27;
-      const outerBloom = ctx.createRadialGradient(halfW, halfH, coreR * 0.3, halfW, halfH, coreR * 3.1);
-      if (isLight) {
-        outerBloom.addColorStop(0, "rgba(0, 102, 255, 0.22)");
-        outerBloom.addColorStop(0.45, "rgba(0, 229, 204, 0.1)");
-        outerBloom.addColorStop(1, "rgba(0, 102, 255, 0)");
-      } else {
-        outerBloom.addColorStop(0, "rgba(0, 102, 255, 0.44)");
-        outerBloom.addColorStop(0.4, "rgba(0, 229, 204, 0.16)");
-        outerBloom.addColorStop(1, "rgba(0, 102, 255, 0)");
-      }
-      ctx.fillStyle = outerBloom;
+      // 5. Dark Planetary Body Mask below the Horizon Rim (clean architectural silhouette)
+      ctx.save();
       ctx.beginPath();
-      ctx.arc(halfW, halfH, coreR * 3.1, 0, Math.PI * 2);
+      ctx.arc(cx, cy, R - 0.5, 0, Math.PI * 2);
+      const planetGrad = ctx.createLinearGradient(0, dy, 0, h);
+      planetGrad.addColorStop(0, "#051332");
+      planetGrad.addColorStop(0.35, "#040D24");
+      planetGrad.addColorStop(1, "#020817");
+      ctx.fillStyle = planetGrad;
       ctx.fill();
+      ctx.restore();
 
-      // Core orb body
-      const orbGrad = ctx.createRadialGradient(
-        halfW - coreR * 0.32,
-        halfH - coreR * 0.32,
-        coreR * 0.08,
-        halfW,
-        halfH,
-        coreR
-      );
-      if (isLight) {
-        orbGrad.addColorStop(0, "#4D9CFF");
-        orbGrad.addColorStop(0.55, "#0066FF");
-        orbGrad.addColorStop(1, "#071A45");
-      } else {
-        orbGrad.addColorStop(0, "#99FFF3");
-        orbGrad.addColorStop(0.32, "#00A3FF");
-        orbGrad.addColorStop(0.75, "#08297A");
-        orbGrad.addColorStop(1, "#030D26");
-      }
-      ctx.fillStyle = orbGrad;
+      // 6. Sharp Optical Specular Highlight at Dawn Apex
+      const apexGlow = ctx.createRadialGradient(dx, dy, 0, dx, dy, 46);
+      apexGlow.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+      apexGlow.addColorStop(0.22, "rgba(0, 229, 204, 0.58)");
+      apexGlow.addColorStop(0.6, "rgba(0, 102, 255, 0.16)");
+      apexGlow.addColorStop(1, "rgba(0, 102, 255, 0)");
+      ctx.fillStyle = apexGlow;
       ctx.beginPath();
-      ctx.arc(halfW, halfH, coreR, 0, Math.PI * 2);
+      ctx.arc(dx, dy, 46, 0, Math.PI * 2);
       ctx.fill();
-
-      // Crisp specular rim on orb
-      ctx.strokeStyle = isLight ? "rgba(7, 26, 69, 0.25)" : "rgba(0, 229, 204, 0.55)";
-      ctx.lineWidth = 1.25;
-      ctx.beginPath();
-      ctx.arc(halfW, halfH, coreR, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Equatorial wireframe ring hugging the orb
-      ctx.strokeStyle = isLight ? "rgba(255,255,255,0.45)" : "rgba(0, 229, 204, 0.4)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.ellipse(halfW, halfH, coreR * 0.96, coreR * 0.32, -0.49, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // 4. Front halves of 3D rings & luminous beacons (visibly wrap in front of core!)
-      drawOrbitRing(1.06, rx3, ry3, rz3, isLight ? "rgba(7,26,69,0.22)" : "rgba(140,188,255,0.3)", 1.1, true, scale, halfW, halfH, true);
-      drawOrbitRing(0.94, rx1, ry1, rz1, isLight ? "rgba(0,102,255,0.82)" : "rgba(77,156,255,0.88)", 1.85, true, scale, halfW, halfH, false);
-      drawOrbitRing(0.74, rx2, ry2, rz2, isLight ? "rgba(0,166,153,0.75)" : "rgba(0,229,204,0.82)", 1.5, true, scale, halfW, halfH, false);
-
-      drawBeaconWithTrail(0.94, a1, rx1, ry1, rz1, "0, 128, 255", "#FFFFFF", scale, halfW, halfH, true);
-      drawBeaconWithTrail(0.74, a2, rx2, ry2, rz2, "0, 229, 204", "#E6FFFC", scale, halfW, halfH, true);
-      drawBeaconWithTrail(1.06, a3, rx3, ry3, rz3, "90, 168, 255", "#FFFFFF", scale, halfW, halfH, true);
-
-      // 5. Front hemisphere particles
-      particles.forEach((pt) => {
-        const rp = rotate3D(pt, tiltY * 0.22, spinY, 0);
-        if (rp.z < 0) return;
-        const p2 = project(rp, scale, halfW, halfH);
-        const alpha = (isLight ? 0.42 : 0.72) * Math.min(1, 0.45 + rp.z * 0.55);
-        ctx.fillStyle = pt.cyan
-          ? `rgba(0, ${isLight ? "150, 140" : "229, 204"}, ${alpha.toFixed(3)})`
-          : `rgba(${isLight ? "0, 102, 255" : "180, 214, 255"}, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(p2.x, p2.y, pt.size * p2.s, 0, Math.PI * 2);
-        ctx.fill();
-      });
     }
 
     function tick(now) {
       if (startTime === null) startTime = now;
       elapsed += Math.min(now - startTime, 48);
       startTime = now;
-      renderFrame(elapsed);
+      draw(elapsed);
       rafId = window.requestAnimationFrame(tick);
     }
 
-    function stopLoop() {
+    function stop() {
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
         rafId = null;
@@ -598,26 +413,23 @@
       startTime = null;
     }
 
-    function startLoop() {
+    function start() {
       if (reduceMq.matches || !inView || document.hidden || rafId !== null) return;
       startTime = null;
       rafId = window.requestAnimationFrame(tick);
     }
 
-    const heroSection = document.querySelector(".hero");
-    if (heroSection && finePointer && !reduceMq.matches) {
-      heroSection.addEventListener(
+    if (finePointer && !reduceMq.matches) {
+      canvas.addEventListener(
         "pointermove",
         (e) => {
-          const rect = heroSection.getBoundingClientRect();
-          targetTiltX = ((e.clientX - rect.left) / rect.width - 0.5) * 1.1;
-          targetTiltY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.9;
+          const rect = canvas.getBoundingClientRect();
+          targetShift = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
         },
         { passive: true }
       );
-      heroSection.addEventListener("pointerleave", () => {
-        targetTiltX = 0;
-        targetTiltY = 0;
+      canvas.addEventListener("pointerleave", () => {
+        targetShift = 0;
       });
     }
 
@@ -625,8 +437,8 @@
       const io = new IntersectionObserver(
         (entries) => {
           inView = entries[0] ? entries[0].isIntersecting : true;
-          if (inView) startLoop();
-          else stopLoop();
+          if (inView) start();
+          else stop();
         },
         { threshold: 0.05 }
       );
@@ -634,37 +446,35 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopLoop();
-      else startLoop();
+      if (document.hidden) stop();
+      else start();
     });
 
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        if (rafId === null) renderFrame(elapsed);
-      });
-    }
-
-    window.addEventListener("resize", resizeCanvas, { passive: true });
+    window.addEventListener("resize", resize, { passive: true });
     if (reduceMq.addEventListener) {
       reduceMq.addEventListener("change", () => {
         if (reduceMq.matches) {
-          stopLoop();
-          renderFrame(elapsed);
+          stop();
+          draw(elapsed);
         } else {
-          startLoop();
+          start();
         }
       });
     }
 
-    resizeCanvas();
-    if (reduceMq.matches) renderFrame(0);
-    else startLoop();
+    resize();
+    if (reduceMq.matches) draw(0);
+    else start();
   }
 
   // =========================================================================
-  // 7. Progressive Scroll Reveal
+  // 6. Subtle Progressive Scroll Reveal
   // =========================================================================
   const revealNodes = document.querySelectorAll("[data-reveal]");
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
   if (revealNodes.length) {
     if (!prefersReduced && "IntersectionObserver" in window) {
       const io = new IntersectionObserver(

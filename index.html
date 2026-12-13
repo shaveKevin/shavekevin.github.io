@@ -2,7 +2,6 @@
 <html
   lang="en"
   data-lang="en"
-  data-theme="dark"
   data-title-en="TomoSeek — Bring tomorrow into today"
   data-title-zh="TomoSeek 探明 — 把明天带进今天"
 >
@@ -12,22 +11,22 @@
     <title>TomoSeek — Bring tomorrow into today</title>
     <meta
       name="description"
-      content="TomoSeek is an independent technology brand exploring AI and frontier tech—turning tomorrow into simple, useful, human products."
+      content="TomoSeek is an independent technology brand building focused AI apps and practical digital tools."
     />
-    <meta name="theme-color" content="#030917" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TomoSeek" />
     <meta property="og:title" content="TomoSeek — Bring tomorrow into today" />
     <meta
       property="og:description"
-      content="An independent technology brand turning AI and frontier tech into simple, useful, human products."
+      content="An independent technology brand turning frontier AI into simple, fast, human software."
     />
     <meta property="og:url" content="https://tomoseek.com/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="TomoSeek — Bring tomorrow into today" />
     <meta
       name="twitter:description"
-      content="An independent technology brand turning AI and frontier tech into simple, useful, human products."
+      content="An independent technology brand turning frontier AI into simple, fast, human software."
     />
     <link rel="canonical" href="https://tomoseek.com/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
@@ -36,8 +35,6 @@
         var h = document.documentElement;
         h.classList.add("js");
         try {
-          var th = localStorage.getItem("tomoseek-theme");
-          if (th === "light" || th === "dark") h.dataset.theme = th;
           var s = localStorage.getItem("tomoseek-lang");
           var zh =
             s === "zh" ||
@@ -85,16 +82,11 @@
               rx="11.6"
               ry="4.8"
               transform="rotate(-28 16 16)"
-              stroke="var(--brand-orbit)"
+              stroke="#0066FF"
               stroke-width="1.9"
             />
             <circle cx="16" cy="16" r="1.9" fill="currentColor" />
-            <circle
-              cx="26.24"
-              cy="10.56"
-              r="2.6"
-              fill="var(--brand-beacon)"
-            />
+            <circle cx="26.24" cy="10.56" r="2.6" fill="#00A699" />
           </svg>
           <span>TomoSeek</span>
         </a>
@@ -131,6 +123,7 @@
             <button type="button" data-set-lang="en" lang="en" aria-pressed="true">
               EN
             </button>
+            <span class="lang-sep" aria-hidden="true">/</span>
             <button
               type="button"
               data-set-lang="zh"
@@ -140,42 +133,6 @@
               中
             </button>
           </div>
-          <button
-            class="theme-btn"
-            type="button"
-            data-theme-toggle
-            aria-label="Switch to light mode"
-          >
-            <svg
-              class="icon-sun"
-              viewBox="0 0 20 20"
-              fill="none"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6" />
-              <path
-                d="M10 2.5v2m0 11v2m7.5-7.5h-2m-11 0h-2m12.8-5.3-1.4 1.4m-7.8 7.8-1.4 1.4m0-10.6 1.4 1.4m7.8 7.8 1.4 1.4"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-              />
-            </svg>
-            <svg
-              class="icon-moon"
-              viewBox="0 0 20 20"
-              fill="none"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                d="M15.6 12.6A6.5 6.5 0 0 1 7.4 4.4a6.6 6.6 0 1 0 8.2 8.2Z"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
           <button
             class="menu-btn"
             type="button"
@@ -199,388 +156,220 @@
 
     <main id="main" tabindex="-1">
       <section class="hero">
-        <div class="hero-bg-grid" aria-hidden="true"></div>
-        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="hero-kicker">
+            <span data-en>TomoSeek · Independent Tech Brand</span>
+            <span data-zh>TomoSeek · 探明 · 独立科技品牌</span>
+          </p>
 
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="tech-pill">
-              <span class="tech-pill-dot" aria-hidden="true"></span>
-              <span data-en>TomoSeek · Independent Tech Brand</span>
-              <span data-zh>TomoSeek · 探明 · 独立科技品牌</span>
-            </p>
-            <h1>
-              <span data-en>Bring tomorrow into today.</span>
-              <span data-zh>把明天带进今天。</span>
-            </h1>
+          <h1>
+            <span data-en>Bring tomorrow into today.</span>
+            <span data-zh>把明天带进今天。</span>
+          </h1>
+
+          <div class="hero-split">
             <p class="hero-lead">
               <span data-en>
-                We turn artificial intelligence and frontier technology into
-                fast, precise, human products built for everyday work and life.
+                We build small, fast software from frontier AI—removing the
+                friction so new technology feels obvious on the first try.
               </span>
               <span data-zh>
-                我们将人工智能与前沿科技转化为高速、精密、有温度的产品，降低新技术的使用门槛，服务真实的日常工作与生活。
+                我们用前沿人工智能打磨小而快的独立软件，拿掉冗余门槛，让新技术在第一次打开时就自然好用。
               </span>
             </p>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="#products">
-                <span data-en>Explore products</span>
-                <span data-zh>探索产品</span>
-                <svg
-                  class="btn-arrow"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </a>
-              <a class="btn btn-ghost" href="/about.html">
-                <span data-en>About the brand</span>
-                <span data-zh>了解品牌</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="hero-visual">
-            <div class="orbit-stage-frame" aria-hidden="true">
-              <canvas
-                id="orbit-canvas"
-                class="orbit-canvas"
-                width="460"
-                height="460"
-              ></canvas>
-              <div class="hud-reticle">
-                <span class="hud-corner hud-tl"></span>
-                <span class="hud-corner hud-tr"></span>
-                <span class="hud-corner hud-bl"></span>
-                <span class="hud-corner hud-br"></span>
-                <span class="hud-readout hud-readout-top">−28.0° // ORBITAL CORE</span>
-                <span class="hud-readout hud-readout-bottom">SIGNAL // LOCKED</span>
+            <div class="hero-actions">
+              <div class="cta-row">
+                <a class="btn btn-primary" href="#products">
+                  <span data-en>Explore products</span>
+                  <span data-zh>查看产品</span>
+                </a>
+                <a class="text-link" href="/about.html">
+                  <span data-en>About TomoSeek</span>
+                  <span data-zh>了解品牌</span>
+                  <svg
+                    class="link-arrow"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="telemetry-bar">
-          <div class="wrap telemetry-items">
-            <div class="telemetry-item">
-              <span class="telemetry-dot" aria-hidden="true"></span>
-              <span>
-                <span data-en>FOCUS</span><span data-zh>方向</span> //
-                <strong><span data-en>AI &amp; Frontier Tech</span><span data-zh>AI 与前沿科技</span></strong>
-              </span>
-            </div>
-            <div class="telemetry-item">
-              <span>
-                <span data-en>PORTAL</span><span data-zh>门户</span> //
-                <strong>tomoseek.com</strong>
-              </span>
-            </div>
-            <div class="telemetry-item">
-              <span>
-                <span data-en>MODE</span><span data-zh>模式</span> //
-                <strong><span data-en>Independent Brand</span><span data-zh>独立科技研发</span></strong>
-              </span>
-            </div>
-            <div class="telemetry-item">
-              <span>
-                <span data-en>RELEASE 01</span><span data-zh>首款产品</span> //
-                <strong><span data-en>In Active Build</span><span data-zh>研发推进中</span></strong>
-              </span>
-            </div>
+          <div class="horizon-stage" aria-hidden="true">
+            <canvas
+              id="horizon-canvas"
+              class="horizon-canvas"
+              width="1120"
+              height="490"
+            ></canvas>
           </div>
         </div>
       </section>
 
-      <section class="section section-band" id="products">
+      <section class="section" id="products">
         <div class="wrap">
-          <div class="section-head">
-            <p class="section-index">
+          <div class="section-header">
+            <p class="section-label">
               <span data-en>01 / Products</span>
               <span data-zh>01 / 旗下产品</span>
             </p>
-            <h2>
-              <span data-en>Built to ship, engineered to last</span>
-              <span data-zh>面向未来的独立数字产品矩阵</span>
-            </h2>
-            <p>
-              <span data-en>
-                Independent AI apps and precision utilities released under
-                TomoSeek. Every release lands here with direct access and clear
-                documentation.
-              </span>
-              <span data-zh>
-                TomoSeek 旗下将持续推出 AI 原生应用、效率工具与创新型数字产品，每款产品均在此提供详情与直接获取入口。
-              </span>
-            </p>
+            <div>
+              <h2 class="section-title">
+                <span data-en>What we’re releasing</span>
+                <span data-zh>正在与即将发布的产品</span>
+              </h2>
+              <p class="section-desc">
+                <span data-en>
+                  Apps and tools shipped under TomoSeek. Every release lives
+                  here with direct access and plain documentation.
+                </span>
+                <span data-zh>
+                  TomoSeek 旗下的所有应用与效率工具都会发布在这里，提供直接下载与清晰文档。
+                </span>
+              </p>
+            </div>
           </div>
 
           <!-- Static HTML fallback; progressively enhanced by js/products.js -->
-          <div class="products-stage" id="products-root">
-            <article class="tech-card product-spotlight" id="product-product-01" data-reveal>
-              <div class="specimen-plate" aria-hidden="true">
-                <div class="radar-visual"></div>
-                <div class="specimen-top">
-                  <span class="specimen-code">TOMOSEEK // LAB</span>
-                  <span class="status-beacon">ACTIVE BUILD</span>
+          <div class="product-ledger" id="products-root">
+            <article class="product-row" id="product-product-01" data-reveal>
+              <div class="product-idx">01</div>
+              <div class="product-main">
+                <div class="product-head-line">
+                  <h3 class="product-name">
+                    <span data-en>First release</span>
+                    <span data-zh>首款产品</span>
+                  </h3>
+                  <span class="product-status">
+                    <span data-en>In development</span>
+                    <span data-zh>研发中</span>
+                  </span>
                 </div>
-                <div class="specimen-center">
-                  <div class="specimen-num">01</div>
-                  <div class="specimen-sub">SIGNAL // AI-NATIVE</div>
-                </div>
-                <div class="specimen-foot">
-                  <span>RELEASE 01</span>
-                  <span>TOMOSEEK.COM</span>
+                <p class="product-tagline">
+                  <span data-en>
+                    An AI tool built to make everyday thinking and work noticeably lighter.
+                  </span>
+                  <span data-zh>
+                    一款让日常思考与工作明显变轻的 AI 工具。
+                  </span>
+                </p>
+                <p class="product-summary">
+                  <span data-en>
+                    Currently in private development. Once ready, product
+                    details and direct download links will appear right here.
+                  </span>
+                  <span data-zh>
+                    目前正在内部打磨中。就绪后，产品介绍与直接下载入口会第一时间发布在这里。
+                  </span>
+                </p>
+                <div class="product-meta-line">
+                  <span><span data-en>AI</span><span data-zh>AI</span></span>
                 </div>
               </div>
-              <div class="product-body">
-                <div>
-                  <div class="product-kicker">
-                    <span class="tag tag-status">
-                      <span data-en>In Active Build</span>
-                      <span data-zh>研发中</span>
-                    </span>
-                    <span class="tag">
-                      <span data-en>AI</span>
-                      <span data-zh>AI</span>
-                    </span>
-                  </div>
-                  <h3 class="product-title">
-                    <span data-en>First release in progress</span>
-                    <span data-zh>首款产品正在研发中</span>
-                  </h3>
-                  <p class="product-tagline">
-                    <span data-en>
-                      An AI-native tool built for clear thinking and everyday momentum.
-                    </span>
-                    <span data-zh>
-                      一款面向日常思考与高效执行的原生 AI 工具。
-                    </span>
-                  </p>
-                  <p class="product-summary">
-                    <span data-en>
-                      We are shaping the first release under TomoSeek with an
-                      emphasis on speed, precision interaction, and practical
-                      utility. Product details and direct download links will
-                      publish here on launch day.
-                    </span>
-                    <span data-zh>
-                      TomoSeek 首款产品正在紧锣密鼓地打磨，聚焦极致速度、精密交互与真实实用价值。正式发布后，产品详情与直接下载入口将第一时间在此上线。
-                    </span>
-                  </p>
-                </div>
-                <div class="product-actions">
-                  <a class="btn btn-primary" href="#notify" data-focus-notify>
-                    <span data-en>Get launch updates</span>
-                    <span data-zh>获取上线通知</span>
-                    <svg
-                      class="btn-arrow"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      aria-hidden="true"
-                      focusable="false"
-                    >
-                      <path
-                        d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </a>
-                </div>
+              <div class="product-row-actions">
+                <a class="text-link" href="#notify" data-focus-notify>
+                  <span data-en>Get notified</span>
+                  <span data-zh>获取上线通知</span>
+                  <svg
+                    class="link-arrow"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
               </div>
             </article>
-          </div>
-
-          <div class="focus-areas" id="focus-areas" data-reveal>
-            <p class="focus-label">
-              <span data-en>Research &amp; Product Tracks</span>
-              <span data-zh>核心研发赛道</span>
-            </p>
-            <div class="focus-grid">
-              <div class="tech-card focus-card">
-                <div class="module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" />
-                    <path
-                      d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3>
-                    <span data-en>AI &amp; Cognitive Tools</span>
-                    <span data-zh>AI 与认知辅助工具</span>
-                  </h3>
-                  <p>
-                    <span data-en>
-                      Translating frontier models into focused interfaces for
-                      research, writing, coding, and high-signal knowledge work.
-                    </span>
-                    <span data-zh>
-                      将前沿大模型能力转化为专注、低干扰的交互界面，服务研究、创作、开发与高密度知识工作。
-                    </span>
-                  </p>
-                </div>
-              </div>
-
-              <div class="tech-card focus-card">
-                <div class="module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <rect
-                      x="4"
-                      y="4"
-                      width="16"
-                      height="16"
-                      rx="3"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                    />
-                    <path
-                      d="M9 12h6m-3-3v6"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3>
-                    <span data-en>Precision Everyday Utilities</span>
-                    <span data-zh>高质感精密效率应用</span>
-                  </h3>
-                  <p>
-                    <span data-en>
-                      Fast, quiet, single-purpose software engineered with
-                      restraint so it stays out of your way and earns daily trust.
-                    </span>
-                    <span data-zh>
-                      迅捷、克制、直奔主题的独立软件工具，消除冗余干扰，成为你每天顺手开启的可靠伙伴。
-                    </span>
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
       <section class="section" id="approach">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="section-index">
+        <div class="wrap editorial-split">
+          <div class="editorial-sticky">
+            <p class="section-label">
               <span data-en>02 / Approach</span>
-              <span data-zh>02 / 构建原则</span>
+              <span data-zh>02 / 理念</span>
             </p>
-            <h2>
-              <span data-en>Explore the frontier. Ship what people can use.</span>
-              <span data-zh>探索技术前沿，交付真正好用的产品</span>
+            <h2 class="section-title" style="margin-top: 0.75rem">
+              <span data-en>How we build</span>
+              <span data-zh>我们如何做产品</span>
             </h2>
           </div>
 
-          <div class="principles">
-            <div class="tech-card principle-card" data-reveal>
-              <div class="principle-head">
-                <span class="principle-num">01 // EXPLORE</span>
-                <div class="module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5" />
-                    <path
-                      d="m15.2 8.8-2 5.2-5.2 2 2-5.2 5.2-2Z"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </div>
-              </div>
+          <div class="editorial-list">
+            <div class="editorial-row" data-reveal>
+              <span class="editorial-num">01</span>
               <div>
                 <h3>
-                  <span data-en>Find the signal</span>
-                  <span data-zh>洞察真实信号</span>
+                  <span data-en>Start from real friction</span>
+                  <span data-zh>从真实摩擦出发</span>
                 </h3>
                 <p>
                   <span data-en>
-                    Stay close to breakthroughs in AI and computing, separating
-                    durable capability from passing hype.
+                    We build around moments where existing software feels slow,
+                    noisy, or stuck in the past—not around technology demos.
                   </span>
                   <span data-zh>
-                    紧跟人工智能与前沿计算突破，在喧嚣周期中甄别真正具备长期价值的技术信号。
+                    只围绕真实让人烦躁的卡点做产品——当现有软件太慢、太吵或停留在过去时，而不是为了展示技术而造壳。
                   </span>
                 </p>
               </div>
             </div>
 
-            <div class="tech-card principle-card" data-reveal>
-              <div class="principle-head">
-                <span class="principle-num">02 // DISTILL</span>
-                <div class="module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M4 6h16M7 12h10M10 18h4"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                    />
-                  </svg>
-                </div>
-              </div>
+            <div class="editorial-row" data-reveal>
+              <span class="editorial-num">02</span>
               <div>
                 <h3>
-                  <span data-en>Compress complexity</span>
-                  <span data-zh>提纯复杂体验</span>
+                  <span data-en>Make frontier tech quiet</span>
+                  <span data-zh>让前沿技术安静下来</span>
                 </h3>
                 <p>
                   <span data-en>
-                    Lower the barrier to emerging tech. Prefer instant speed,
-                    structural clarity, and crisp interaction over noise.
+                    AI shouldn’t shout for attention with cluttered menus and
+                    endless prompts. Good software feels obvious the first time
+                    you open it.
                   </span>
                   <span data-zh>
-                    将前沿技术门槛压缩为直觉体验——用极速响应、清晰结构与精准交互胜过浮夸堆砌。
+                    AI 不该靠满屏按钮和复杂提示词刷存在感。真正好的工具，在第一次打开时就应该直觉、安静、顺手。
                   </span>
                 </p>
               </div>
             </div>
 
-            <div class="tech-card principle-card" data-reveal>
-              <div class="principle-head">
-                <span class="principle-num">03 // ENDURE</span>
-                <div class="module-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M12 3 5 6.5v5.2c0 4.3 2.9 8.1 7 9.3 4.1-1.2 7-5 7-9.3V6.5L12 3Z"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </div>
-              </div>
+            <div class="editorial-row" data-reveal>
+              <span class="editorial-num">03</span>
               <div>
                 <h3>
-                  <span data-en>Keep it human</span>
-                  <span data-zh>冷静且有温度</span>
+                  <span data-en>Ship small, stay long</span>
+                  <span data-zh>克制发布，长期维护</span>
                 </h3>
                 <p>
                   <span data-en>
-                    Respect attention and privacy. Every product should feel
-                    dependable, transparent, and built for real days.
+                    Fewer products, built with care, kept fast and respectful of
+                    your privacy for the long run.
                   </span>
                   <span data-zh>
-                    尊重用户的注意力与隐私边界。好的工具应当可靠、透明，并经得起真实日常的反复考验。
+                    少而精地发布，把每一款应用做轻、做稳、尊重隐私，并长期持续维护下去。
                   </span>
                 </p>
               </div>
@@ -588,41 +377,35 @@
           </div>
         </div>
       </section>
-    </main>
 
-    <div class="site-footer-vessel">
-      <section class="notify-band" id="notify" tabindex="-1">
+      <section class="notify-section" id="notify" tabindex="-1">
         <div class="wrap notify-grid">
           <div>
-            <p class="section-index">
-              <span data-en>Launch Updates</span>
-              <span data-zh>新品发布通知</span>
-            </p>
             <h2>
-              <span data-en>Stay close to what ships next.</span>
-              <span data-zh>第一时间知晓新品发布。</span>
+              <span data-en>First release is on the way.</span>
+              <span data-zh>首款产品正在路上。</span>
             </h2>
             <p>
               <span data-en>
-                Send a short note to join early release notices, or copy our
-                address to reach out anytime.
+                Send a short email to hear when it ships, or copy our address to
+                say hello anytime.
               </span>
               <span data-zh>
-                发送一封简短邮件即可加入首批发布通知，或复制邮箱地址随时与我们联系。
+                发一封简短邮件即可在发布时收到通知，或复制邮箱随时和我们打个招呼。
               </span>
             </p>
-            <div class="notify-email-display">hello@tomoseek.com</div>
+            <div class="notify-email">hello@tomoseek.com</div>
           </div>
 
           <div class="notify-actions">
             <a
-              class="btn btn-light"
+              class="btn btn-primary"
               href="mailto:hello@tomoseek.com?subject=TomoSeek%20Launch%20Updates"
             >
               <span data-en>Email for updates</span>
               <span data-zh>发送邮件订阅</span>
               <svg
-                class="btn-arrow"
+                class="link-arrow"
                 viewBox="0 0 16 16"
                 fill="none"
                 aria-hidden="true"
@@ -638,7 +421,7 @@
               </svg>
             </a>
             <button
-              class="btn btn-on-dark-ghost"
+              class="btn btn-outline"
               type="button"
               data-copy-email="hello@tomoseek.com"
             >
@@ -650,80 +433,80 @@
           </div>
         </div>
       </section>
+    </main>
 
-      <footer class="site-footer">
-        <div class="wrap">
-          <div class="footer-grid">
-            <div>
-              <a class="footer-brand" href="/">
-                <svg
-                  class="brand-icon"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M 26.94 12.45 A 11.5 11.5 0 1 1 19.55 5.06"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                  />
-                  <ellipse
-                    cx="16"
-                    cy="16"
-                    rx="11.6"
-                    ry="4.8"
-                    transform="rotate(-28 16 16)"
-                    stroke="#3B8BFF"
-                    stroke-width="1.9"
-                  />
-                  <circle cx="16" cy="16" r="1.9" fill="currentColor" />
-                  <circle cx="26.24" cy="10.56" r="2.6" fill="#00E5CC" />
-                </svg>
-                <span>TomoSeek</span>
-              </a>
-              <p class="footer-copy">
-                <span data-en>Bring tomorrow into today.</span>
-                <span data-zh>把明天带进今天。</span>
-              </p>
-            </div>
-
-            <div class="footer-col">
-              <h4><span data-en>Navigate</span><span data-zh>导航</span></h4>
-              <a href="/#products">
-                <span data-en>Products</span><span data-zh>产品</span>
-              </a>
-              <a href="/#approach">
-                <span data-en>Approach</span><span data-zh>理念</span>
-              </a>
-              <a href="/about.html">
-                <span data-en>About</span><span data-zh>关于</span>
-              </a>
-            </div>
-
-            <div class="footer-col">
-              <h4><span data-en>Resources</span><span data-zh>支持与合规</span></h4>
-              <a href="/support.html">
-                <span data-en>Support</span><span data-zh>技术支持</span>
-              </a>
-              <a href="/privacy.html">
-                <span data-en>Privacy Policy</span><span data-zh>隐私政策</span>
-              </a>
-              <a href="mailto:hello@tomoseek.com">hello@tomoseek.com</a>
-            </div>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="footer-brand" href="/">
+              <svg
+                class="brand-icon"
+                viewBox="0 0 32 32"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M 26.94 12.45 A 11.5 11.5 0 1 1 19.55 5.06"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <ellipse
+                  cx="16"
+                  cy="16"
+                  rx="11.6"
+                  ry="4.8"
+                  transform="rotate(-28 16 16)"
+                  stroke="#0066FF"
+                  stroke-width="1.9"
+                />
+                <circle cx="16" cy="16" r="1.9" fill="currentColor" />
+                <circle cx="26.24" cy="10.56" r="2.6" fill="#00A699" />
+              </svg>
+              <span>TomoSeek</span>
+            </a>
+            <p class="footer-copy">
+              <span data-en>Bring tomorrow into today.</span>
+              <span data-zh>把明天带进今天。</span>
+            </p>
           </div>
 
-          <div class="footer-bottom">
-            <span>
-              <span data-en>© <span data-year>2026</span> TomoSeek. All rights reserved.</span>
-              <span data-zh>© <span data-year>2026</span> TomoSeek 保留所有权利。</span>
-            </span>
-            <span class="footer-domain">tomoseek.com</span>
+          <div class="footer-col">
+            <h4><span data-en>Navigate</span><span data-zh>导航</span></h4>
+            <a href="/#products">
+              <span data-en>Products</span><span data-zh>产品</span>
+            </a>
+            <a href="/#approach">
+              <span data-en>Approach</span><span data-zh>理念</span>
+            </a>
+            <a href="/about.html">
+              <span data-en>About</span><span data-zh>关于</span>
+            </a>
+          </div>
+
+          <div class="footer-col">
+            <h4><span data-en>Resources</span><span data-zh>支持与合规</span></h4>
+            <a href="/support.html">
+              <span data-en>Support</span><span data-zh>技术支持</span>
+            </a>
+            <a href="/privacy.html">
+              <span data-en>Privacy Policy</span><span data-zh>隐私政策</span>
+            </a>
+            <a href="mailto:hello@tomoseek.com">hello@tomoseek.com</a>
           </div>
         </div>
-      </footer>
-    </div>
+
+        <div class="footer-bottom">
+          <span>
+            <span data-en>© <span data-year>2026</span> TomoSeek. All rights reserved.</span>
+            <span data-zh>© <span data-year>2026</span> TomoSeek 保留所有权利。</span>
+          </span>
+          <span class="footer-domain">tomoseek.com</span>
+        </div>
+      </div>
+    </footer>
 
     <div
       class="toast"

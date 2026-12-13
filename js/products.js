@@ -1,7 +1,7 @@
 /**
- * TomoSeek Product Registry & Progressive Renderer
+ * TomoSeek Product Registry & Editorial Ledger Renderer
  *
- * Schema per product item (supports 0 -> 1 -> N products smoothly):
+ * Schema per product item (supports 0 -> 1 -> N releases):
  * {
  *   id: "product-01",
  *   index: "01",
@@ -12,7 +12,7 @@
  *   summary: { en: "...", zh: "..." },
  *   tags: [{ en: "AI", zh: "AI" }],
  *   platforms: [],                       // Populate when confirmed (e.g. ["iOS", "macOS", "Web"])
- *   visual: null,                        // null -> Optical Radar Specimen; or { src, alt: { en, zh } }
+ *   visual: null,                        // Optional { src, alt: { en, zh } }
  *   actions: [
  *     {
  *       kind: "notify",                  // "primary" | "secondary" | "detail" | "appstore" | "googleplay" | "web" | "notify"
@@ -33,16 +33,16 @@
       status: "building",
       featured: true,
       name: {
-        en: "First release in progress",
-        zh: "首款产品正在研发中",
+        en: "First release",
+        zh: "首款产品",
       },
       tagline: {
-        en: "An AI-native tool built for clear thinking and everyday momentum.",
-        zh: "一款面向日常思考与高效执行的原生 AI 工具。",
+        en: "An AI tool built to make everyday thinking and work noticeably lighter.",
+        zh: "一款让日常思考与工作明显变轻的 AI 工具。",
       },
       summary: {
-        en: "We are shaping the first release under TomoSeek with an emphasis on speed, precision interaction, and practical utility. Product details and direct download links will publish here on launch day.",
-        zh: "TomoSeek 首款产品正在紧锣密鼓地打磨，聚焦极致速度、精密交互与真实实用价值。正式发布后，产品详情与直接下载入口将第一时间在此上线。",
+        en: "Currently in private development. Once ready, product details and direct download links will appear right here.",
+        zh: "目前正在内部打磨中。就绪后，产品介绍与直接下载入口会第一时间发布在这里。",
       },
       tags: [{ en: "AI", zh: "AI" }],
       platforms: [],
@@ -50,7 +50,7 @@
       actions: [
         {
           kind: "notify",
-          label: { en: "Get launch updates", zh: "获取上线通知" },
+          label: { en: "Get notified", zh: "获取上线通知" },
           href: "#notify",
           external: false,
         },
@@ -63,9 +63,9 @@
   window.TOMOSEEK_PRODUCTS = PRODUCTS;
 
   const STATUS_COPY = {
-    live: { en: "Available", zh: "已上线", plate: "LIVE" },
-    beta: { en: "Public Beta", zh: "公测中", plate: "PUBLIC BETA" },
-    building: { en: "In Active Build", zh: "研发中", plate: "ACTIVE BUILD" },
+    live: { en: "Available", zh: "已发布" },
+    beta: { en: "Beta", zh: "公测中" },
+    building: { en: "In development", zh: "研发中" },
   };
 
   function el(tag, className, attrs) {
@@ -95,7 +95,7 @@
   function arrowSvg() {
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("class", "btn-arrow");
+    svg.setAttribute("class", "link-arrow");
     svg.setAttribute("viewBox", "0 0 16 16");
     svg.setAttribute("fill", "none");
     svg.setAttribute("aria-hidden", "true");
@@ -110,9 +110,20 @@
     return svg;
   }
 
-  function buildVisual(product) {
-    if (product.visual && product.visual.src) {
-      const wrap = el("div", "product-media");
+  function buildRow(product, seqIndex) {
+    const hasMedia = Boolean(product.visual && product.visual.src);
+    const row = el(
+      "article",
+      "product-row" + (hasMedia ? " product-row-has-media" : ""),
+      { id: "product-" + product.id, "data-reveal": "" }
+    );
+
+    const idx = el("div", "product-idx");
+    idx.textContent = product.index || String(seqIndex + 1).padStart(2, "0");
+    row.appendChild(idx);
+
+    if (hasMedia) {
+      const thumb = el("div", "product-thumb");
       const img = el("img", null, {
         src: product.visual.src,
         alt: product.visual.alt ? product.visual.alt.en : product.name.en,
@@ -123,173 +134,102 @@
         img.setAttribute("data-alt-en", product.visual.alt.en);
         img.setAttribute("data-alt-zh", product.visual.alt.zh);
       }
-      wrap.appendChild(img);
-      return wrap;
+      thumb.appendChild(img);
+      row.appendChild(thumb);
     }
 
-    const plate = el("div", "specimen-plate", { "aria-hidden": "true" });
-    plate.appendChild(el("div", "radar-visual"));
+    const main = el("div", "product-main");
+    const headLine = el("div", "product-head-line");
+    const name = el("h3", "product-name");
+    name.appendChild(biSpan(product.name));
+    headLine.appendChild(name);
 
-    const top = el("div", "specimen-top");
-    const code = el("span", "specimen-code");
-    code.textContent = "TOMOSEEK // LAB";
     const statusInfo = STATUS_COPY[product.status] || STATUS_COPY.building;
-    const beacon = el("span", "status-beacon");
-    beacon.textContent = statusInfo.plate;
-    top.appendChild(code);
-    top.appendChild(beacon);
-
-    const center = el("div", "specimen-center");
-    const num = el("div", "specimen-num");
-    num.textContent = product.index || "01";
-    const sub = el("div", "specimen-sub");
-    sub.textContent = "SIGNAL // AI-NATIVE";
-    center.appendChild(num);
-    center.appendChild(sub);
-
-    const foot = el("div", "specimen-foot");
-    const left = el("span");
-    left.textContent = "RELEASE " + (product.index || "01");
-    const right = el("span");
-    right.textContent = "TOMOSEEK.COM";
-    foot.appendChild(left);
-    foot.appendChild(right);
-
-    plate.appendChild(top);
-    plate.appendChild(center);
-    plate.appendChild(foot);
-    return plate;
-  }
-
-  function buildProductArticle(product, layoutClass) {
-    const article = el("article", "tech-card " + layoutClass, {
-      id: "product-" + product.id,
-      "data-reveal": "",
-    });
-    article.appendChild(buildVisual(product));
-
-    const body = el("div", "product-body");
-    const content = el("div");
-
-    const kicker = el("div", "product-kicker");
-    const statusInfo = STATUS_COPY[product.status] || STATUS_COPY.building;
-    const statusTag = el(
+    const status = el(
       "span",
-      "tag " + (product.status === "live" ? "tag-live" : "tag-status")
+      "product-status" + (product.status === "live" ? " product-status-live" : "")
     );
-    statusTag.appendChild(biSpan(statusInfo));
-    kicker.appendChild(statusTag);
-
-    (product.tags || []).forEach((t) => {
-      const tag = el("span", "tag");
-      tag.appendChild(biSpan(t));
-      kicker.appendChild(tag);
-    });
-
-    (product.platforms || []).forEach((p) => {
-      const pTag = el("span", "tag");
-      pTag.textContent = p;
-      kicker.appendChild(pTag);
-    });
-
-    const title = el("h3", "product-title");
-    title.appendChild(biSpan(product.name));
+    status.appendChild(biSpan(statusInfo));
+    headLine.appendChild(status);
+    main.appendChild(headLine);
 
     const tagline = el("p", "product-tagline");
     tagline.appendChild(biSpan(product.tagline));
+    main.appendChild(tagline);
 
     const summary = el("p", "product-summary");
     summary.appendChild(biSpan(product.summary));
+    main.appendChild(summary);
 
-    content.appendChild(kicker);
-    content.appendChild(title);
-    content.appendChild(tagline);
-    content.appendChild(summary);
-    body.appendChild(content);
+    const metaItems = [];
+    (product.tags || []).forEach((t) => metaItems.push({ bi: t }));
+    (product.platforms || []).forEach((p) => metaItems.push({ raw: p }));
 
-    const actionsWrap = el("div", "product-actions");
-    (product.actions || []).forEach((act, idx) => {
-      const isPrimary =
-        idx === 0 ||
-        act.kind === "primary" ||
-        act.kind === "appstore" ||
-        act.kind === "googleplay" ||
-        act.kind === "web" ||
-        act.kind === "notify";
-      const linkAttrs = { href: act.href };
+    if (metaItems.length) {
+      const meta = el("div", "product-meta-line");
+      metaItems.forEach((m, i) => {
+        if (i > 0) {
+          const sep = el("span", null, { "aria-hidden": "true" });
+          sep.textContent = "·";
+          meta.appendChild(sep);
+        }
+        const span = el("span");
+        if (m.bi) span.appendChild(biSpan(m.bi));
+        else span.textContent = m.raw;
+        meta.appendChild(span);
+      });
+      main.appendChild(meta);
+    }
+
+    row.appendChild(main);
+
+    const actionsCol = el("div", "product-row-actions");
+    (product.actions || []).forEach((act) => {
+      const attrs = { href: act.href };
       if (act.external) {
-        linkAttrs.target = "_blank";
-        linkAttrs.rel = "noopener noreferrer";
+        attrs.target = "_blank";
+        attrs.rel = "noopener noreferrer";
       }
       if (act.kind === "notify") {
-        linkAttrs["data-focus-notify"] = "";
+        attrs["data-focus-notify"] = "";
       }
-      const btn = el(
-        "a",
-        "btn " + (isPrimary ? "btn-primary" : "btn-ghost"),
-        linkAttrs
-      );
-      btn.appendChild(biSpan(act.label));
-      if (isPrimary) btn.appendChild(arrowSvg());
-      actionsWrap.appendChild(btn);
+      const link = el("a", "text-link", attrs);
+      link.appendChild(biSpan(act.label));
+      link.appendChild(arrowSvg());
+      actionsCol.appendChild(link);
     });
 
     if (product.supportUrl || product.privacyUrl) {
-      const aux = el("div", "product-aux-links");
+      const aux = el("div", "product-aux");
       if (product.supportUrl) {
-        const sLink = el("a", null, { href: product.supportUrl });
-        sLink.appendChild(biSpan({ en: "Support", zh: "支持" }));
-        aux.appendChild(sLink);
+        const s = el("a", null, { href: product.supportUrl });
+        s.appendChild(biSpan({ en: "Support", zh: "支持" }));
+        aux.appendChild(s);
       }
       if (product.privacyUrl) {
-        const pLink = el("a", null, { href: product.privacyUrl });
-        pLink.appendChild(biSpan({ en: "Privacy", zh: "隐私" }));
-        aux.appendChild(pLink);
+        const p = el("a", null, { href: product.privacyUrl });
+        p.appendChild(biSpan({ en: "Privacy", zh: "隐私" }));
+        aux.appendChild(p);
       }
-      actionsWrap.appendChild(aux);
+      actionsCol.appendChild(aux);
     }
 
-    body.appendChild(actionsWrap);
-    article.appendChild(body);
-    return article;
+    row.appendChild(actionsCol);
+    return row;
   }
 
   function renderProducts() {
     const root = document.getElementById("products-root");
     if (!root) return;
 
-    const liveItems = PRODUCTS.filter(
-      (p) => p.status === "live" || p.status === "beta"
-    );
-    const buildingItems = PRODUCTS.filter((p) => p.status === "building");
+    const live = PRODUCTS.filter((p) => p.status === "live" || p.status === "beta");
+    const building = PRODUCTS.filter((p) => p.status === "building");
+    const ordered = live.length
+      ? [...live.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))), ...building]
+      : building;
+
     const frag = document.createDocumentFragment();
-
-    if (liveItems.length === 0) {
-      const spotlight = buildingItems.find((p) => p.featured) || buildingItems[0];
-      if (spotlight) {
-        frag.appendChild(buildProductArticle(spotlight, "product-spotlight"));
-      }
-    } else if (liveItems.length === 1) {
-      frag.appendChild(buildProductArticle(liveItems[0], "product-spotlight"));
-    } else {
-      const grid = el("div", "products-grid-multi");
-      const sorted = [...liveItems].sort(
-        (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
-      );
-      sorted.forEach((item, idx) => {
-        const spanFull = idx === 0 && item.featured && sorted.length % 2 === 1;
-        grid.appendChild(
-          buildProductArticle(
-            item,
-            spanFull ? "product-spotlight product-card-featured" : "product-card"
-          )
-        );
-      });
-      frag.appendChild(grid);
-
-      const focusAreas = document.getElementById("focus-areas");
-      if (focusAreas) focusAreas.hidden = true;
-    }
+    ordered.forEach((item, i) => frag.appendChild(buildRow(item, i)));
 
     root.innerHTML = "";
     root.appendChild(frag);

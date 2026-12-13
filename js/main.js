@@ -1,6 +1,8 @@
 (() => {
   const html = document.documentElement;
   const LANG_KEY = "tomoseek-lang";
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function storageGet(key) {
     try {
@@ -87,14 +89,12 @@
   document.querySelectorAll("[data-set-lang]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-set-lang");
-      if (target && target !== currentLang()) {
-        applyLang(target, true);
-      }
+      if (target && target !== currentLang()) applyLang(target, true);
     });
   });
 
   // =========================================================================
-  // 2. Year Calibration & Sticky Header
+  // 2. Year Calibration, Sticky Header & Mobile Drawer
   // =========================================================================
   const year = String(new Date().getFullYear());
   document.querySelectorAll("[data-year]").forEach((node) => {
@@ -104,14 +104,11 @@
   const header = document.querySelector(".site-header");
   const onScroll = () => {
     if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  // =========================================================================
-  // 3. Mobile Navigation Drawer
-  // =========================================================================
   function closeMenu(restoreFocus) {
     if (!nav || !nav.classList.contains("is-open")) return;
     nav.classList.remove("is-open");
@@ -147,6 +144,54 @@
   }
 
   // =========================================================================
+  // 3. Magnetic Spring Buttons & Subtle Optical Cursor Aura
+  // =========================================================================
+  if (finePointer && !reduceMq.matches) {
+    document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "";
+      });
+    });
+
+    const aura = document.querySelector(".cursor-aura");
+    if (aura) {
+      let ax = -500, ay = -500, tx = -500, ty = -500;
+      let auraActive = false;
+      document.addEventListener(
+        "pointermove",
+        (e) => {
+          tx = e.clientX - 170;
+          ty = e.clientY - 170;
+          if (!auraActive) {
+            auraActive = true;
+            aura.classList.add("is-active");
+          }
+        },
+        { passive: true }
+      );
+      document.addEventListener("pointerleave", () => {
+        auraActive = false;
+        aura.classList.remove("is-active");
+      });
+      const stepAura = () => {
+        if (auraActive) {
+          ax += (tx - ax) * 0.14;
+          ay += (ty - ay) * 0.14;
+          aura.style.transform = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 0)`;
+        }
+        window.requestAnimationFrame(stepAura);
+      };
+      window.requestAnimationFrame(stepAura);
+    }
+  }
+
+  // =========================================================================
   // 4. Smooth Focus for #notify & Copy Email Toast
   // =========================================================================
   document.addEventListener("click", (e) => {
@@ -155,11 +200,10 @@
     const target = document.getElementById("notify");
     if (!target) return;
     e.preventDefault();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    target.scrollIntoView({ behavior: reduceMq.matches ? "auto" : "smooth", block: "start" });
     window.setTimeout(
       () => target.focus({ preventScroll: true }),
-      reduce ? 0 : 350
+      reduceMq.matches ? 0 : 380
     );
   });
 
@@ -242,27 +286,375 @@
   });
 
   // =========================================================================
-  // 5. Widescreen Optical Orbital Horizon Canvas (Pure Light & Geometry)
+  // 5. Engine 1: Full-Viewport 1,600-Particle 3D Magnetic Orbital Galaxy
   // =========================================================================
-  const canvas = document.getElementById("horizon-canvas");
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext("2d");
-    const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
+  const heroCanvas = document.getElementById("hero-canvas");
+  if (heroCanvas && heroCanvas.getContext) {
+    const ctx = heroCanvas.getContext("2d");
+    const heroEl = document.querySelector(".hero");
+    const isMobile = window.innerWidth < 768;
+    const COUNT = isMobile ? 750 : 1550;
 
-    let w = 1120;
-    let h = 490;
+    let w = window.innerWidth;
+    let h = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let rafId = null;
     let inView = true;
     let startTime = null;
     let elapsed = 0;
 
-    // Subtle organic pointer light drift along horizon
-    let targetShift = 0;
-    let currentShift = 0;
+    // Interactive pointer vortex state
+    const pointer = { x: -9999, y: -9999, active: false, vx: 0, vy: 0, nx: 0, ny: 0 };
+    let smoothNX = 0;
+    let smoothNY = 0;
+    let scrollProgress = 0;
 
-    function resize() {
+    // Build deterministic 3D cosmic orbital particle distribution
+    const particles = new Array(COUNT);
+    for (let i = 0; i < COUNT; i++) {
+      // Deterministic PRNG via golden ratio hash
+      const h1 = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+      const r1 = h1 - Math.floor(h1);
+      const h2 = Math.sin(i * 39.346 + 11.135) * 24634.6345;
+      const r2 = h2 - Math.floor(h2);
+      const h3 = Math.sin(i * 73.156 + 52.235) * 19532.4567;
+      const r3 = h3 - Math.floor(h3);
+
+      let type; // 0 = core sphere, 1 = primary tilted blue ring, 2 = secondary cyan ring, 3 = star dust
+      if (i < COUNT * 0.24) type = 0;
+      else if (i < COUNT * 0.62) type = 1;
+      else if (i < COUNT * 0.88) type = 2;
+      else type = 3;
+
+      let baseRadius, angle, spreadY, spreadR, speed, color;
+      if (type === 0) {
+        // Luminous dense spherical core
+        const phi = Math.acos(1 - 2 * r1);
+        const theta = r2 * Math.PI * 2;
+        const rad = 0.08 + Math.pow(r3, 0.7) * 0.24;
+        particles[i] = {
+          type,
+          bx: rad * Math.sin(phi) * Math.cos(theta),
+          by: rad * Math.sin(phi) * Math.sin(theta),
+          bz: rad * Math.cos(phi),
+          ox: 0, oy: 0, vx: 0, vy: 0,
+          size: 1.0 + r1 * 1.5,
+          color: r2 > 0.68 ? "#FFFFFF" : r2 > 0.3 ? "#00E5CC" : "#4DA6FF",
+          alpha: 0.45 + r3 * 0.5,
+        };
+        continue;
+      } else if (type === 1) {
+        // Primary wide electric-blue galactic orbital ribbon
+        baseRadius = 0.48 + (r1 - 0.5) * 0.26;
+        angle = r2 * Math.PI * 2;
+        spreadY = (r3 - 0.5) * 0.065;
+        spreadR = 0;
+        speed = (0.14 + (1 - baseRadius) * 0.14) * (r3 > 0.15 ? 1 : 0.7);
+        color = r1 > 0.78 ? "#99D6FF" : r1 > 0.25 ? "#0066FF" : "#3B8BFF";
+      } else if (type === 2) {
+        // Secondary razor-sharp cyan intersecting ring
+        baseRadius = 0.72 + (r1 - 0.5) * 0.14;
+        angle = r2 * Math.PI * 2;
+        spreadY = (r3 - 0.5) * 0.04;
+        spreadR = 0;
+        speed = -(0.11 + (1 - baseRadius) * 0.1);
+        color = r3 > 0.72 ? "#E0FFFA" : "#00E5CC";
+      } else {
+        // Deep-space starlight dust
+        baseRadius = 0.9 + r1 * 0.85;
+        angle = r2 * Math.PI * 2;
+        spreadY = (r3 - 0.5) * 1.1;
+        spreadR = 0;
+        speed = 0.03;
+        color = r2 > 0.5 ? "#B8D4FF" : "#5A86CC";
+      }
+
+      particles[i] = {
+        type,
+        baseRadius,
+        angle,
+        spreadY,
+        spreadR,
+        speed,
+        ox: 0,
+        oy: 0,
+        vx: 0,
+        vy: 0,
+        size: type === 3 ? 0.8 + r1 * 1.1 : 1.0 + r3 * 1.65,
+        color,
+        alpha: type === 3 ? 0.22 + r2 * 0.35 : 0.4 + r1 * 0.58,
+      };
+    }
+
+    function rotate3D(x, y, z, rx, ry, rz) {
+      const cx = Math.cos(rx), sx = Math.sin(rx);
+      const y1 = y * cx - z * sx;
+      const z1 = y * sx + z * cx;
+      const cy = Math.cos(ry), sy = Math.sin(ry);
+      const x2 = x * cy + z1 * sy;
+      const z2 = -x * sy + z1 * cy;
+      const cz = Math.cos(rz), sz = Math.sin(rz);
+      return {
+        x: x2 * cz - y1 * sz,
+        y: x2 * sz + y1 * cz,
+        z: z2,
+      };
+    }
+
+    function resizeHero() {
+      const rect = heroCanvas.getBoundingClientRect();
+      if (!rect.width) return;
+      w = rect.width;
+      h = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      heroCanvas.width = Math.round(w * dpr);
+      heroCanvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reduceMq.matches || rafId === null) renderHero(elapsed);
+    }
+
+    function updateScrollProgress() {
+      if (!heroEl) return;
+      const maxS = Math.max(heroEl.offsetHeight, 1);
+      scrollProgress = Math.min(Math.max(window.scrollY / maxS, 0), 1.2);
+    }
+
+    function renderHero(ms) {
+      const t = ms * 0.001;
+      smoothNX += (pointer.nx - smoothNX) * 0.05;
+      smoothNY += (pointer.ny - smoothNY) * 0.05;
+
+      // Clear void canvas
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#020612";
+      ctx.fillRect(0, 0, w, h);
+
+      // Focal center slightly upper-right for cinematic balance above bottom display title
+      const centerX = w * (w < 860 ? 0.52 : 0.64);
+      const centerY = h * (w < 860 ? 0.36 : 0.44);
+      const zoom = 1 + scrollProgress * 0.82;
+      const scale = Math.min(w, h) * 0.62 * zoom;
+      const focal = 2.6;
+
+      // Volumetric core ambient optical bloom
+      const coreGlow = ctx.createRadialGradient(
+        centerX,
+        centerY,
+        0,
+        centerX,
+        centerY,
+        scale * 0.72
+      );
+      coreGlow.addColorStop(0, "rgba(0, 229, 204, 0.24)");
+      coreGlow.addColorStop(0.28, "rgba(0, 102, 255, 0.28)");
+      coreGlow.addColorStop(0.62, "rgba(7, 26, 69, 0.16)");
+      coreGlow.addColorStop(1, "rgba(2, 6, 18, 0)");
+      ctx.fillStyle = coreGlow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Additive optical light blending for luminous overlapping particles!
+      ctx.globalCompositeOperation = "lighter";
+
+      const tiltX = smoothNY * 0.36 + scrollProgress * 0.35;
+      const tiltY = smoothNX * 0.42 + t * 0.08;
+
+      const energized = [];
+      const interactRadius = isMobile ? 95 : 155;
+      const interactSq = interactRadius * interactRadius;
+
+      for (let i = 0; i < COUNT; i++) {
+        const p = particles[i];
+        let x3, y3, z3;
+
+        if (p.type === 0) {
+          const r = rotate3D(p.bx, p.by, p.bz, t * 0.24 + tiltX, t * 0.32 + tiltY, 0.2);
+          x3 = r.x; y3 = r.y; z3 = r.z;
+        } else if (p.type === 1) {
+          const a = p.angle + t * p.speed;
+          const lx = Math.cos(a) * p.baseRadius;
+          const lz = Math.sin(a) * p.baseRadius;
+          const ly = p.spreadY + Math.sin(a * 3 + t) * 0.015;
+          const r = rotate3D(lx, ly, lz, 0.92 + tiltX, tiltY * 0.6, -0.45);
+          x3 = r.x; y3 = r.y; z3 = r.z;
+        } else if (p.type === 2) {
+          const a = p.angle + t * p.speed;
+          const lx = Math.cos(a) * p.baseRadius;
+          const lz = Math.sin(a) * p.baseRadius;
+          const ly = p.spreadY;
+          const r = rotate3D(lx, ly, lz, 0.42 - tiltX * 0.7, 0.45 + tiltY * 0.7, 0.56);
+          x3 = r.x; y3 = r.y; z3 = r.z;
+        } else {
+          const a = p.angle + t * p.speed;
+          const r = rotate3D(
+            Math.cos(a) * p.baseRadius,
+            p.spreadY,
+            Math.sin(a) * p.baseRadius,
+            tiltX * 0.25,
+            tiltY * 0.25,
+            0
+          );
+          x3 = r.x; y3 = r.y; z3 = r.z;
+        }
+
+        const depth = focal - z3;
+        if (depth <= 0.2) continue;
+        const persp = focal / depth;
+        let sx = centerX + x3 * scale * persp;
+        let sy = centerY + y3 * scale * persp;
+
+        // Fluid magnetic vortex pointer physics
+        if (pointer.active && !reduceMq.matches) {
+          const dx = sx + p.ox - pointer.x;
+          const dy = sy + p.oy - pointer.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < interactSq && dSq > 1) {
+            const dist = Math.sqrt(dSq);
+            const force = (1 - dist / interactRadius);
+            const push = force * force * 6.5;
+            // Radial push + tangential vortex swirl
+            p.vx += (dx / dist) * push - (dy / dist) * force * 2.4 + pointer.vx * force * 0.14;
+            p.vy += (dy / dist) * push + (dx / dist) * force * 2.4 + pointer.vy * force * 0.14;
+            if (energized.length < 44 && force > 0.35) {
+              energized.push({ x: sx + p.ox, y: sy + p.oy, f: force });
+            }
+          }
+        }
+
+        // Elastic spring damping back to true orbital path
+        p.vx += -p.ox * 0.055;
+        p.vy += -p.oy * 0.055;
+        p.vx *= 0.84;
+        p.vy *= 0.84;
+        p.ox += p.vx;
+        p.oy += p.vy;
+
+        sx += p.ox;
+        sy += p.oy;
+
+        if (sx < -20 || sx > w + 20 || sy < -20 || sy > h + 20) continue;
+
+        const depthAlpha = Math.min(1, Math.max(0.12, (z3 + 1.35) / 2.2));
+        const rSize = Math.max(0.6, p.size * persp * (0.75 + depthAlpha * 0.45));
+
+        ctx.globalAlpha = p.alpha * depthAlpha * Math.max(0.15, 1 - scrollProgress * 0.55);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(sx, sy, rSize, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Luminous energy filaments connecting energized vortex particles near cursor
+      if (energized.length > 2) {
+        ctx.lineWidth = 0.85;
+        for (let i = 0; i < energized.length; i++) {
+          for (let j = i + 1; j < energized.length; j++) {
+            const a = energized[i];
+            const b = energized[j];
+            const distSq = (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y);
+            if (distSq < 5400) {
+              const strength = (1 - distSq / 5400) * Math.min(a.f, b.f);
+              ctx.globalAlpha = strength * 0.55;
+              ctx.strokeStyle = "#00E5CC";
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      pointer.vx *= 0.8;
+      pointer.vy *= 0.8;
+    }
+
+    function tickHero(now) {
+      if (startTime === null) startTime = now;
+      elapsed += Math.min(now - startTime, 48);
+      startTime = now;
+      renderHero(elapsed);
+      rafId = window.requestAnimationFrame(tickHero);
+    }
+
+    function stopHero() {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      startTime = null;
+    }
+
+    function startHero() {
+      if (reduceMq.matches || !inView || document.hidden || rafId !== null) return;
+      startTime = null;
+      rafId = window.requestAnimationFrame(tickHero);
+    }
+
+    if (heroEl && !reduceMq.matches) {
+      heroEl.addEventListener(
+        "pointermove",
+        (e) => {
+          const rect = heroCanvas.getBoundingClientRect();
+          const nxPos = e.clientX - rect.left;
+          const nyPos = e.clientY - rect.top;
+          if (pointer.active) {
+            pointer.vx = Math.max(-24, Math.min(24, nxPos - pointer.x));
+            pointer.vy = Math.max(-24, Math.min(24, nyPos - pointer.y));
+          }
+          pointer.x = nxPos;
+          pointer.y = nyPos;
+          pointer.nx = (nxPos / rect.width - 0.5) * 2;
+          pointer.ny = (nyPos / rect.height - 0.5) * 2;
+          pointer.active = true;
+        },
+        { passive: true }
+      );
+      heroEl.addEventListener("pointerleave", () => {
+        pointer.active = false;
+        pointer.nx = 0;
+        pointer.ny = 0;
+      });
+    }
+
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = entries[0] ? entries[0].isIntersecting : true;
+          if (inView) startHero();
+          else stopHero();
+        },
+        { threshold: 0.02 }
+      );
+      io.observe(heroCanvas);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopHero();
+      else startHero();
+    });
+
+    window.addEventListener("resize", resizeHero, { passive: true });
+    resizeHero();
+    if (reduceMq.matches) renderHero(0);
+    else startHero();
+  }
+
+  // =========================================================================
+  // 6. Engine 2: Real-Time 3D Flowing Topological Silk-Wave Canvas (Products)
+  // =========================================================================
+  document.querySelectorAll("[data-wave-canvas]").forEach((canvas) => {
+    if (!canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    let w = 600, h = 420, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let rafId = null, inView = true, startTime = null, elapsed = 0;
+    let mx = 0.5, my = 0.5, smx = 0.5, smy = 0.5;
+
+    function resizeWave() {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width) return;
       w = rect.width;
@@ -271,141 +663,81 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (reduceMq.matches || rafId === null) draw(elapsed);
+      if (reduceMq.matches || rafId === null) drawWave(elapsed);
     }
 
-    function draw(ms) {
+    function drawWave(ms) {
       const t = ms * 0.001;
-      currentShift += (targetShift - currentShift) * 0.04;
+      smx += (mx - smx) * 0.06;
+      smy += (my - smy) * 0.06;
 
-      // 1. Deep Space Silk Base (#071A45 -> #030B1F)
-      const bgGrad = ctx.createLinearGradient(0, 0, w * 0.8, h);
-      bgGrad.addColorStop(0, "#051230");
-      bgGrad.addColorStop(0.55, "#071A45");
-      bgGrad.addColorStop(1, "#030A1C");
-      ctx.fillStyle = bgGrad;
+      ctx.globalCompositeOperation = "source-over";
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "#040C24");
+      bg.addColorStop(0.5, "#061538");
+      bg.addColorStop(1, "#020714");
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Giant planetary limb geometry positioned beneath canvas
-      const cx = w * (0.52 + currentShift * 0.08);
-      const R = Math.max(w, h) * 1.18;
-      const cy = h * 0.72 + R;
-
-      // 2. Dawn Light Bloom breaking over the horizon ("Bring tomorrow into today")
-      const dawnAngle = -Math.PI / 2 + Math.sin(t * 0.22) * 0.1 + currentShift * 0.18;
-      const dx = cx + Math.cos(dawnAngle) * R;
-      const dy = cy + Math.sin(dawnAngle) * R;
-
-      const outerBloom = ctx.createRadialGradient(dx, dy, 0, dx, dy, w * 0.56);
-      outerBloom.addColorStop(0, "rgba(0, 229, 204, 0.26)");
-      outerBloom.addColorStop(0.24, "rgba(0, 102, 255, 0.34)");
-      outerBloom.addColorStop(0.58, "rgba(0, 102, 255, 0.08)");
-      outerBloom.addColorStop(1, "rgba(7, 26, 69, 0)");
-      ctx.fillStyle = outerBloom;
+      // Subtle atmospheric bloom tracking wave peak
+      const bloom = ctx.createRadialGradient(
+        w * (0.35 + smx * 0.35),
+        h * (0.3 + smy * 0.35),
+        0,
+        w * 0.5,
+        h * 0.5,
+        w * 0.72
+      );
+      bloom.addColorStop(0, "rgba(0, 229, 204, 0.22)");
+      bloom.addColorStop(0.35, "rgba(0, 102, 255, 0.24)");
+      bloom.addColorStop(1, "rgba(2, 7, 20, 0)");
+      ctx.fillStyle = bloom;
       ctx.fillRect(0, 0, w, h);
 
-      // 3. Concentric Precision Celestial Arcs (ultra-fine gallery hairlines)
-      const arcOffsets = [0, 44, 108, 192];
-      arcOffsets.forEach((offset, idx) => {
+      ctx.globalCompositeOperation = "lighter";
+
+      const lines = 24;
+      const segs = 56;
+      for (let i = 0; i < lines; i++) {
+        const frac = i / (lines - 1);
+        const baseY = h * (0.18 + frac * 0.68);
+        const phase = t * 1.15 + frac * 3.8;
+
         ctx.beginPath();
-        ctx.arc(cx, cy, R + offset, -Math.PI * 0.85, -Math.PI * 0.15);
-        if (idx === 0) {
-          // Razor-sharp illuminated horizon rim
-          const rimGrad = ctx.createLinearGradient(dx - w * 0.42, dy, dx + w * 0.42, dy);
-          rimGrad.addColorStop(0, "rgba(0, 102, 255, 0.05)");
-          rimGrad.addColorStop(0.32, "rgba(0, 102, 255, 0.75)");
-          rimGrad.addColorStop(0.5, "rgba(0, 229, 204, 0.98)");
-          rimGrad.addColorStop(0.68, "rgba(0, 102, 255, 0.75)");
-          rimGrad.addColorStop(1, "rgba(0, 102, 255, 0.05)");
-          ctx.strokeStyle = rimGrad;
-          ctx.lineWidth = 1.6;
-        } else {
-          ctx.strokeStyle = `rgba(180, 212, 255, ${(0.15 - idx * 0.032).toFixed(3)})`;
-          ctx.lineWidth = 1;
+        for (let j = 0; j <= segs; j++) {
+          const u = j / segs;
+          const x = u * w;
+          const distCursor = Math.hypot(u - smx, frac - smy);
+          const cursorLift = Math.exp(-distCursor * distCursor * 7.5) * 34;
+
+          const wave1 = Math.sin(u * 5.2 + phase) * (20 + frac * 18);
+          const wave2 = Math.cos(u * 2.8 - t * 0.7 + frac * 2.4) * 14;
+          const y = baseY + wave1 + wave2 - cursorLift;
+
+          if (j === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         }
-        ctx.stroke();
-      });
 
-      // 4. Sweeping -28deg Signature Ecliptic Curve across the canvas
-      ctx.save();
-      ctx.translate(w * 0.5, h * 0.54);
-      ctx.rotate((-18 * Math.PI) / 180);
-      const rx = w * 0.48;
-      const ry = h * 0.42;
-
-      ctx.beginPath();
-      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(140, 190, 255, 0.2)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      // Luminous transit beacon gliding smoothly along the ecliptic arc
-      const bAngle = -0.58 + t * 0.22;
-      const bx = Math.cos(bAngle) * rx;
-      const by = Math.sin(bAngle) * ry;
-
-      // Delicate fading orbital light wake
-      for (let i = 18; i >= 1; i--) {
-        const frac = i / 18;
-        const a0 = bAngle - frac * 0.46;
-        const a1 = bAngle - ((i - 1) / 18) * 0.46;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a0) * rx, Math.sin(a0) * ry);
-        ctx.lineTo(Math.cos(a1) * rx, Math.sin(a1) * ry);
-        ctx.strokeStyle = `rgba(0, 229, 204, ${((1 - frac) * 0.7).toFixed(3)})`;
-        ctx.lineWidth = (1 - frac * 0.7) * 2.2;
-        ctx.lineCap = "round";
+        const rCol = Math.round(0 + frac * 0);
+        const gCol = Math.round(110 + (1 - Math.abs(frac - 0.5) * 2) * 120);
+        const bCol = Math.round(255 - frac * 45);
+        const alpha = 0.12 + (1 - Math.abs(frac - 0.48) * 1.6) * 0.42;
+        ctx.strokeStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${Math.max(0.08, alpha).toFixed(3)})`;
+        ctx.lineWidth = i % 4 === 0 ? 1.5 : 0.9;
         ctx.stroke();
       }
-
-      const bGlow = ctx.createRadialGradient(bx, by, 0, bx, by, 26);
-      bGlow.addColorStop(0, "rgba(0, 229, 204, 0.85)");
-      bGlow.addColorStop(0.35, "rgba(0, 102, 255, 0.35)");
-      bGlow.addColorStop(1, "rgba(0, 102, 255, 0)");
-      ctx.fillStyle = bGlow;
-      ctx.beginPath();
-      ctx.arc(bx, by, 26, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#FFFFFF";
-      ctx.beginPath();
-      ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // 5. Dark Planetary Body Mask below the Horizon Rim (clean architectural silhouette)
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, R - 0.5, 0, Math.PI * 2);
-      const planetGrad = ctx.createLinearGradient(0, dy, 0, h);
-      planetGrad.addColorStop(0, "#051332");
-      planetGrad.addColorStop(0.35, "#040D24");
-      planetGrad.addColorStop(1, "#020817");
-      ctx.fillStyle = planetGrad;
-      ctx.fill();
-      ctx.restore();
-
-      // 6. Sharp Optical Specular Highlight at Dawn Apex
-      const apexGlow = ctx.createRadialGradient(dx, dy, 0, dx, dy, 46);
-      apexGlow.addColorStop(0, "rgba(255, 255, 255, 0.92)");
-      apexGlow.addColorStop(0.22, "rgba(0, 229, 204, 0.58)");
-      apexGlow.addColorStop(0.6, "rgba(0, 102, 255, 0.16)");
-      apexGlow.addColorStop(1, "rgba(0, 102, 255, 0)");
-      ctx.fillStyle = apexGlow;
-      ctx.beginPath();
-      ctx.arc(dx, dy, 46, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
     }
 
-    function tick(now) {
+    function tickWave(now) {
       if (startTime === null) startTime = now;
       elapsed += Math.min(now - startTime, 48);
       startTime = now;
-      draw(elapsed);
-      rafId = window.requestAnimationFrame(tick);
+      drawWave(elapsed);
+      rafId = window.requestAnimationFrame(tickWave);
     }
 
-    function stop() {
+    function stopWave() {
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
         rafId = null;
@@ -413,10 +745,10 @@
       startTime = null;
     }
 
-    function start() {
+    function startWave() {
       if (reduceMq.matches || !inView || document.hidden || rafId !== null) return;
       startTime = null;
-      rafId = window.requestAnimationFrame(tick);
+      rafId = window.requestAnimationFrame(tickWave);
     }
 
     if (finePointer && !reduceMq.matches) {
@@ -424,12 +756,14 @@
         "pointermove",
         (e) => {
           const rect = canvas.getBoundingClientRect();
-          targetShift = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          mx = (e.clientX - rect.left) / rect.width;
+          my = (e.clientY - rect.top) / rect.height;
         },
         { passive: true }
       );
       canvas.addEventListener("pointerleave", () => {
-        targetShift = 0;
+        mx = 0.5;
+        my = 0.5;
       });
     }
 
@@ -437,8 +771,8 @@
       const io = new IntersectionObserver(
         (entries) => {
           inView = entries[0] ? entries[0].isIntersecting : true;
-          if (inView) start();
-          else stop();
+          if (inView) startWave();
+          else stopWave();
         },
         { threshold: 0.05 }
       );
@@ -446,37 +780,22 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stop();
-      else start();
+      if (document.hidden) stopWave();
+      else startWave();
     });
 
-    window.addEventListener("resize", resize, { passive: true });
-    if (reduceMq.addEventListener) {
-      reduceMq.addEventListener("change", () => {
-        if (reduceMq.matches) {
-          stop();
-          draw(elapsed);
-        } else {
-          start();
-        }
-      });
-    }
-
-    resize();
-    if (reduceMq.matches) draw(0);
-    else start();
-  }
+    window.addEventListener("resize", resizeWave, { passive: true });
+    resizeWave();
+    if (reduceMq.matches) drawWave(0);
+    else startWave();
+  });
 
   // =========================================================================
-  // 6. Subtle Progressive Scroll Reveal
+  // 7. Progressive Scroll Reveal
   // =========================================================================
   const revealNodes = document.querySelectorAll("[data-reveal]");
-  const prefersReduced = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
   if (revealNodes.length) {
-    if (!prefersReduced && "IntersectionObserver" in window) {
+    if (!reduceMq.matches && "IntersectionObserver" in window) {
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {

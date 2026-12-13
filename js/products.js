@@ -1,29 +1,5 @@
 /**
- * TomoSeek Product Registry & Editorial Ledger Renderer
- *
- * Schema per product item (supports 0 -> 1 -> N releases):
- * {
- *   id: "product-01",
- *   index: "01",
- *   status: "building",                  // "live" | "beta" | "building"
- *   featured: true,
- *   name: { en: "...", zh: "..." },
- *   tagline: { en: "...", zh: "..." },
- *   summary: { en: "...", zh: "..." },
- *   tags: [{ en: "AI", zh: "AI" }],
- *   platforms: [],                       // Populate when confirmed (e.g. ["iOS", "macOS", "Web"])
- *   visual: null,                        // Optional { src, alt: { en, zh } }
- *   actions: [
- *     {
- *       kind: "notify",                  // "primary" | "secondary" | "detail" | "appstore" | "googleplay" | "web" | "notify"
- *       label: { en: "...", zh: "..." },
- *       href: "#notify",
- *       external: false
- *     }
- *   ],
- *   supportUrl: null,
- *   privacyUrl: null
- * }
+ * TomoSeek Product Registry & Kinetic Showcase Renderer (0 -> 1 -> N)
  */
 (() => {
   const PRODUCTS = [
@@ -38,11 +14,11 @@
       },
       tagline: {
         en: "An AI tool built to make everyday thinking and work noticeably lighter.",
-        zh: "一款让日常思考与工作明显变轻的 AI 工具。",
+        zh: "一款让日常思考与工作明显变轻的原生 AI 工具。",
       },
       summary: {
-        en: "Currently in private development. Once ready, product details and direct download links will appear right here.",
-        zh: "目前正在内部打磨中。就绪后，产品介绍与直接下载入口会第一时间发布在这里。",
+        en: "Currently in private development. Once ready, product details and direct download links will publish right here.",
+        zh: "目前正在内部打磨中。就绪后，产品详情与直接下载入口会第一时间发布在这里。",
       },
       tags: [{ en: "AI", zh: "AI" }],
       platforms: [],
@@ -110,20 +86,9 @@
     return svg;
   }
 
-  function buildRow(product, seqIndex) {
-    const hasMedia = Boolean(product.visual && product.visual.src);
-    const row = el(
-      "article",
-      "product-row" + (hasMedia ? " product-row-has-media" : ""),
-      { id: "product-" + product.id, "data-reveal": "" }
-    );
-
-    const idx = el("div", "product-idx");
-    idx.textContent = product.index || String(seqIndex + 1).padStart(2, "0");
-    row.appendChild(idx);
-
-    if (hasMedia) {
-      const thumb = el("div", "product-thumb");
+  function buildVisual(product, seqIndex) {
+    if (product.visual && product.visual.src) {
+      const wrap = el("div", "product-media");
       const img = el("img", null, {
         src: product.visual.src,
         alt: product.visual.alt ? product.visual.alt.en : product.name.en,
@@ -134,69 +99,86 @@
         img.setAttribute("data-alt-en", product.visual.alt.en);
         img.setAttribute("data-alt-zh", product.visual.alt.zh);
       }
-      thumb.appendChild(img);
-      row.appendChild(thumb);
+      wrap.appendChild(img);
+      return wrap;
     }
 
-    const main = el("div", "product-main");
-    const headLine = el("div", "product-head-line");
+    const stage = el("div", "wave-stage", { "aria-hidden": "true" });
+    const canvas = el("canvas", "wave-canvas", {
+      "data-wave-canvas": "",
+      width: "600",
+      height: "420",
+    });
+    const idx = el("div", "wave-index-overlay");
+    idx.textContent = product.index || String(seqIndex + 1).padStart(2, "0");
+    stage.appendChild(canvas);
+    stage.appendChild(idx);
+    return stage;
+  }
+
+  function buildArticle(product, layoutClass, seqIndex) {
+    const article = el("article", layoutClass, {
+      id: "product-" + product.id,
+      "data-reveal": "",
+    });
+    article.appendChild(buildVisual(product, seqIndex));
+
+    const panel = el("div", "product-panel");
+    const top = el("div");
+
+    const meta = el("div", "product-meta-top");
+    const statusInfo = STATUS_COPY[product.status] || STATUS_COPY.building;
+    const statusSpan = el("span", "status-inline");
+    statusSpan.appendChild(biSpan(statusInfo));
+    meta.appendChild(statusSpan);
+
+    (product.tags || []).forEach((t) => {
+      const sep = el("span", null, { "aria-hidden": "true" });
+      sep.textContent = "/";
+      meta.appendChild(sep);
+      const span = el("span");
+      span.appendChild(biSpan(t));
+      meta.appendChild(span);
+    });
+
+    (product.platforms || []).forEach((p) => {
+      const sep = el("span", null, { "aria-hidden": "true" });
+      sep.textContent = "/";
+      meta.appendChild(sep);
+      const span = el("span");
+      span.textContent = p;
+      meta.appendChild(span);
+    });
+
     const name = el("h3", "product-name");
     name.appendChild(biSpan(product.name));
-    headLine.appendChild(name);
-
-    const statusInfo = STATUS_COPY[product.status] || STATUS_COPY.building;
-    const status = el(
-      "span",
-      "product-status" + (product.status === "live" ? " product-status-live" : "")
-    );
-    status.appendChild(biSpan(statusInfo));
-    headLine.appendChild(status);
-    main.appendChild(headLine);
 
     const tagline = el("p", "product-tagline");
     tagline.appendChild(biSpan(product.tagline));
-    main.appendChild(tagline);
 
     const summary = el("p", "product-summary");
     summary.appendChild(biSpan(product.summary));
-    main.appendChild(summary);
 
-    const metaItems = [];
-    (product.tags || []).forEach((t) => metaItems.push({ bi: t }));
-    (product.platforms || []).forEach((p) => metaItems.push({ raw: p }));
+    top.appendChild(meta);
+    top.appendChild(name);
+    top.appendChild(tagline);
+    top.appendChild(summary);
+    panel.appendChild(top);
 
-    if (metaItems.length) {
-      const meta = el("div", "product-meta-line");
-      metaItems.forEach((m, i) => {
-        if (i > 0) {
-          const sep = el("span", null, { "aria-hidden": "true" });
-          sep.textContent = "·";
-          meta.appendChild(sep);
-        }
-        const span = el("span");
-        if (m.bi) span.appendChild(biSpan(m.bi));
-        else span.textContent = m.raw;
-        meta.appendChild(span);
-      });
-      main.appendChild(meta);
-    }
-
-    row.appendChild(main);
-
-    const actionsCol = el("div", "product-row-actions");
-    (product.actions || []).forEach((act) => {
+    const foot = el("div", "product-panel-foot");
+    (product.actions || []).forEach((act, idx) => {
+      const isPrimary = idx === 0;
       const attrs = { href: act.href };
+      if (isPrimary) attrs["data-magnetic"] = "";
       if (act.external) {
         attrs.target = "_blank";
         attrs.rel = "noopener noreferrer";
       }
-      if (act.kind === "notify") {
-        attrs["data-focus-notify"] = "";
-      }
-      const link = el("a", "text-link", attrs);
+      if (act.kind === "notify") attrs["data-focus-notify"] = "";
+      const link = el("a", isPrimary ? "btn btn-primary" : "btn btn-outline", attrs);
       link.appendChild(biSpan(act.label));
       link.appendChild(arrowSvg());
-      actionsCol.appendChild(link);
+      foot.appendChild(link);
     });
 
     if (product.supportUrl || product.privacyUrl) {
@@ -211,11 +193,12 @@
         p.appendChild(biSpan({ en: "Privacy", zh: "隐私" }));
         aux.appendChild(p);
       }
-      actionsCol.appendChild(aux);
+      foot.appendChild(aux);
     }
 
-    row.appendChild(actionsCol);
-    return row;
+    panel.appendChild(foot);
+    article.appendChild(panel);
+    return article;
   }
 
   function renderProducts() {
@@ -224,12 +207,30 @@
 
     const live = PRODUCTS.filter((p) => p.status === "live" || p.status === "beta");
     const building = PRODUCTS.filter((p) => p.status === "building");
-    const ordered = live.length
-      ? [...live.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))), ...building]
-      : building;
-
     const frag = document.createDocumentFragment();
-    ordered.forEach((item, i) => frag.appendChild(buildRow(item, i)));
+
+    if (live.length <= 1) {
+      const mainItem = live[0] || building.find((p) => p.featured) || building[0];
+      if (mainItem) {
+        frag.appendChild(buildArticle(mainItem, "product-feature", 0));
+      }
+    } else {
+      const grid = el("div", "products-grid-multi");
+      const sorted = [...live].sort(
+        (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+      );
+      sorted.forEach((item, idx) => {
+        const spanFull = idx === 0 && item.featured && sorted.length % 2 === 1;
+        grid.appendChild(
+          buildArticle(
+            item,
+            spanFull ? "product-feature product-card-span" : "product-card-compact",
+            idx
+          )
+        );
+      });
+      frag.appendChild(grid);
+    }
 
     root.innerHTML = "";
     root.appendChild(frag);

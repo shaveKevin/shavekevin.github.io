@@ -1,12 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html
+  lang="en"
+  data-lang="en"
+  data-title-en="Support — TomoSeek"
+  data-title-zh="技术支持 — TomoSeek 探明"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Support — TomoSeek</title>
-    <meta name="description" content="Support and contact for TomoSeek products." />
+    <meta
+      name="description"
+      content="Technical support, product help, and contact information for TomoSeek apps and digital products."
+    />
+    <meta name="theme-color" content="#071A45" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TomoSeek" />
+    <meta property="og:title" content="Support — TomoSeek" />
+    <meta
+      property="og:description"
+      content="Get help with TomoSeek products, report an issue, or reach our team directly."
+    />
+    <meta property="og:url" content="https://tomoseek.com/support.html" />
+    <meta name="twitter:card" content="summary" />
     <link rel="canonical" href="https://tomoseek.com/support.html" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var h = document.documentElement;
+        h.classList.add("js");
+        try {
+          var s = localStorage.getItem("tomoseek-lang");
+          var zh =
+            s === "zh" ||
+            (!s && (navigator.language || "").toLowerCase().indexOf("zh") === 0);
+          var l = zh ? "zh" : "en";
+          h.dataset.lang = l;
+          h.lang = zh ? "zh-CN" : "en";
+          var t = h.getAttribute(zh ? "data-title-zh" : "data-title-en");
+          if (t) document.title = t;
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,55 +50,380 @@
     />
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
-  <body class="en">
+  <body>
+    <a class="skip-link" href="#main">
+      <span data-en>Skip to content</span>
+      <span data-zh>跳至正文内容</span>
+    </a>
+
     <header class="site-header">
       <div class="wrap nav">
         <a class="brand" href="/">
-          <img src="/assets/mark.svg" alt="" width="26" height="26" />
-          TomoSeek
+          <svg
+            class="brand-icon"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M 26.94 12.45 A 11.5 11.5 0 1 1 19.55 5.06"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <ellipse
+              cx="16"
+              cy="16"
+              rx="11.6"
+              ry="4.8"
+              transform="rotate(-28 16 16)"
+              stroke="#0066FF"
+              stroke-width="1.9"
+            />
+            <circle cx="16" cy="16" r="1.9" fill="currentColor" />
+            <circle cx="26.24" cy="10.56" r="2.6" fill="#00A699" />
+          </svg>
+          <span>TomoSeek</span>
         </a>
-        <nav class="nav-links" aria-label="Primary">
-          <a href="/#products"><span data-en>Products</span><span data-zh>产品</span></a>
-          <a href="/about.html"><span data-en>About</span><span data-zh>关于</span></a>
-          <a href="/support.html"><span data-en>Support</span><span data-zh>支持</span></a>
+
+        <nav
+          id="primary-nav"
+          class="nav-links"
+          aria-label="Primary navigation"
+          data-aria-en="Primary navigation"
+          data-aria-zh="主导航"
+        >
+          <a href="/#products">
+            <span data-en>Products</span><span data-zh>产品</span>
+          </a>
+          <a href="/#approach">
+            <span data-en>Approach</span><span data-zh>理念</span>
+          </a>
+          <a href="/about.html">
+            <span data-en>About</span><span data-zh>关于</span>
+          </a>
+          <a href="/support.html" aria-current="page">
+            <span data-en>Support</span><span data-zh>支持</span>
+          </a>
         </nav>
+
         <div class="nav-actions">
-          <button class="lang-toggle" type="button" data-lang-toggle>EN / 中文</button>
-          <button class="menu-btn" type="button" data-menu aria-label="Menu">Menu</button>
+          <div
+            class="lang-switch"
+            role="group"
+            aria-label="Language"
+            data-aria-en="Language"
+            data-aria-zh="切换语言"
+          >
+            <button type="button" data-set-lang="en" lang="en" aria-pressed="true">
+              EN
+            </button>
+            <button
+              type="button"
+              data-set-lang="zh"
+              lang="zh-CN"
+              aria-pressed="false"
+            >
+              中
+            </button>
+          </div>
+          <button
+            class="menu-btn"
+            type="button"
+            data-menu
+            aria-controls="primary-nav"
+            aria-expanded="false"
+            aria-label="Open menu"
+            data-aria-open-en="Open menu"
+            data-aria-close-en="Close menu"
+            data-aria-open-zh="打开菜单"
+            data-aria-close-zh="关闭菜单"
+          >
+            <span class="menu-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+          </button>
         </div>
       </div>
     </header>
 
-    <main class="wrap">
-      <div class="page-hero">
-        <h1><span data-en>Support</span><span data-zh>技术支持</span></h1>
-        <p>
-          <span data-en>Questions about a TomoSeek product? Reach out.</span>
-          <span data-zh>关于 TomoSeek 产品的问题，欢迎联系我们。</span>
-        </p>
-      </div>
-      <div class="prose">
-        <p>
-          <span data-en>Email:</span><span data-zh>邮箱：</span>
-          <a href="mailto:hello@tomoseek.com">hello@tomoseek.com</a>
-        </p>
-        <p>
-          <span data-en
-            >Product-specific help pages will appear here as apps ship.</span
-          >
-          <span data-zh>各应用的帮助文档将随产品上线陆续补充。</span>
-        </p>
-      </div>
+    <main id="main" tabindex="-1">
+      <section class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span data-en>Support / Help</span>
+            <span data-zh>技术支持 / 帮助</span>
+          </p>
+          <h1>
+            <span data-en>Support</span>
+            <span data-zh>技术支持</span>
+          </h1>
+          <p>
+            <span data-en>
+              Questions about a TomoSeek app, bug reports, or general inquiries?
+              We read every message directly.
+            </span>
+            <span data-zh>
+              无论你是使用问题、Bug 反馈还是合作咨询，我们都会直接阅读并认真回复每一封来信。
+            </span>
+          </p>
+        </div>
+      </section>
+
+      <section class="page-body">
+        <div class="wrap support-grid">
+          <div class="contact-card">
+            <h2>
+              <span data-en>Direct Email Support</span>
+              <span data-zh>邮件技术支持</span>
+            </h2>
+            <p>
+              <span data-en>
+                Reach our team anytime by email. We aim to respond within 1–2
+                business days.
+              </span>
+              <span data-zh>
+                欢迎随时通过邮件联系我们，通常会在 1–2 个工作日内回复。
+              </span>
+            </p>
+            <a class="contact-email-line" href="mailto:hello@tomoseek.com?subject=TomoSeek%20Support">
+              hello@tomoseek.com
+            </a>
+            <div class="cta-row">
+              <a
+                class="btn btn-primary"
+                href="mailto:hello@tomoseek.com?subject=TomoSeek%20Support"
+              >
+                <span data-en>Send an email</span>
+                <span data-zh>发送支持邮件</span>
+              </a>
+              <button
+                class="btn btn-ghost"
+                type="button"
+                data-copy-email="hello@tomoseek.com"
+              >
+                <span data-copy-default data-en>Copy email</span>
+                <span data-copy-default data-zh>复制邮箱</span>
+                <span data-copy-done data-en hidden>Copied ✓</span>
+                <span data-copy-done data-zh hidden>已复制 ✓</span>
+              </button>
+            </div>
+
+            <div class="contact-checklist">
+              <h3>
+                <span data-en>Helpful details to include</span>
+                <span data-zh>反馈问题建议附带</span>
+              </h3>
+              <ul>
+                <li>
+                  <span data-en>Product name and app version</span>
+                  <span data-zh>产品名称与当前版本号</span>
+                </li>
+                <li>
+                  <span data-en>Device model and OS version</span>
+                  <span data-zh>设备型号与操作系统版本</span>
+                </li>
+                <li>
+                  <span data-en>Steps to reproduce or screenshots if relevant</span>
+                  <span data-zh>问题复现步骤或相关截图（如有）</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="faq-section">
+            <h2>
+              <span data-en>Frequently Asked Questions</span>
+              <span data-zh>常见问题</span>
+            </h2>
+
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>
+                  <span>
+                    <span data-en>Where can I download TomoSeek products?</span>
+                    <span data-zh>在哪里可以下载或使用 TomoSeek 旗下产品？</span>
+                  </span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>
+                    <span data-en>
+                      Every product is published in the
+                      <a href="/#products">Products</a> section of tomoseek.com
+                      with official store links or direct access. You can also
+                      request launch updates via email so you don’t miss our
+                      first release.
+                    </span>
+                    <span data-zh>
+                      所有正式发布的产品都会第一时间展示在官网的
+                      <a href="/#products">产品区</a>，并提供官方商店或直接访问入口。你也可以通过邮件订阅新品发布通知。
+                    </span>
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>
+                    <span data-en>How do I report a bug or suggest a feature?</span>
+                    <span data-zh>如何提交 Bug 反馈或功能建议？</span>
+                  </span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>
+                    <span data-en>
+                      Email <a href="mailto:hello@tomoseek.com?subject=TomoSeek%20Feedback">hello@tomoseek.com</a>
+                      with the product name, your system version, and a short
+                      description of what happened or what you’d like to see.
+                    </span>
+                    <span data-zh>
+                      请直接发送邮件至
+                      <a href="mailto:hello@tomoseek.com?subject=TomoSeek%20Feedback">hello@tomoseek.com</a>，附上产品名称、系统版本以及简短的现象描述或功能建议。
+                    </span>
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>
+                    <span data-en>How does TomoSeek handle user privacy and data?</span>
+                    <span data-zh>TomoSeek 如何处理用户隐私与数据？</span>
+                  </span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>
+                    <span data-en>
+                      We design for minimal data collection and full
+                      transparency. Read our full
+                      <a href="/privacy.html">Privacy Policy</a> for details on
+                      tomoseek.com, email correspondence, and product-specific
+                      notices.
+                    </span>
+                    <span data-zh>
+                      我们坚持最小化收集与完全透明原则。关于官网本身、邮件沟通以及各应用独立隐私说明的完整内容，请查阅
+                      <a href="/privacy.html">隐私政策</a>。
+                    </span>
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>
+                    <span data-en>Press, partnerships, or business inquiries?</span>
+                    <span data-zh>媒体报道、合作或商务联系？</span>
+                  </span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>
+                    <span data-en>
+                      For collaborations, media kits, or general brand
+                      inquiries, write to
+                      <a href="mailto:hello@tomoseek.com?subject=TomoSeek%20Inquiry">hello@tomoseek.com</a>.
+                    </span>
+                    <span data-zh>
+                      如需品牌合作、媒体资料或其他商务沟通，请发送邮件至
+                      <a href="mailto:hello@tomoseek.com?subject=TomoSeek%20Inquiry">hello@tomoseek.com</a>。
+                    </span>
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0">
-          <span>© TomoSeek</span>
-          <a href="/privacy.html"><span data-en>Privacy</span><span data-zh>隐私政策</span></a>
+    <div class="site-footer-vessel">
+      <footer class="site-footer">
+        <div class="wrap">
+          <div class="footer-grid">
+            <div>
+              <a class="footer-brand" href="/">
+                <svg
+                  class="brand-icon"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M 26.94 12.45 A 11.5 11.5 0 1 1 19.55 5.06"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+                  <ellipse
+                    cx="16"
+                    cy="16"
+                    rx="11.6"
+                    ry="4.8"
+                    transform="rotate(-28 16 16)"
+                    stroke="#4D94FF"
+                    stroke-width="1.9"
+                  />
+                  <circle cx="16" cy="16" r="1.9" fill="currentColor" />
+                  <circle cx="26.24" cy="10.56" r="2.6" fill="#00E5CC" />
+                </svg>
+                <span>TomoSeek</span>
+              </a>
+              <p class="footer-copy">
+                <span data-en>Bring tomorrow into today.</span>
+                <span data-zh>把明天带进今天。</span>
+              </p>
+            </div>
+
+            <div class="footer-col">
+              <h4><span data-en>Navigate</span><span data-zh>导航</span></h4>
+              <a href="/#products">
+                <span data-en>Products</span><span data-zh>产品</span>
+              </a>
+              <a href="/#approach">
+                <span data-en>Approach</span><span data-zh>理念</span>
+              </a>
+              <a href="/about.html">
+                <span data-en>About</span><span data-zh>关于</span>
+              </a>
+            </div>
+
+            <div class="footer-col">
+              <h4><span data-en>Resources</span><span data-zh>支持与合规</span></h4>
+              <a href="/support.html" aria-current="page">
+                <span data-en>Support</span><span data-zh>技术支持</span>
+              </a>
+              <a href="/privacy.html">
+                <span data-en>Privacy Policy</span><span data-zh>隐私政策</span>
+              </a>
+              <a href="mailto:hello@tomoseek.com">hello@tomoseek.com</a>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>
+              <span data-en>© <span data-year>2026</span> TomoSeek. All rights reserved.</span>
+              <span data-zh>© <span data-year>2026</span> TomoSeek 保留所有权利。</span>
+            </span>
+            <span class="footer-domain">tomoseek.com</span>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
+
+    <div
+      class="toast"
+      id="site-toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
     <script src="/js/main.js"></script>
   </body>
 </html>

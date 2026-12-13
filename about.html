@@ -1,12 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html
+  lang="en"
+  data-lang="en"
+  data-title-en="About — TomoSeek"
+  data-title-zh="关于 — TomoSeek 探明"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>About — TomoSeek</title>
-    <meta name="description" content="About TomoSeek — an independent technology brand." />
+    <meta
+      name="description"
+      content="About TomoSeek — an independent technology brand exploring AI and frontier tech to build simple, useful digital products."
+    />
+    <meta name="theme-color" content="#071A45" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TomoSeek" />
+    <meta property="og:title" content="About — TomoSeek" />
+    <meta
+      property="og:description"
+      content="Explore the future. Create what's possible. Learn about TomoSeek's mission and product philosophy."
+    />
+    <meta property="og:url" content="https://tomoseek.com/about.html" />
+    <meta name="twitter:card" content="summary" />
     <link rel="canonical" href="https://tomoseek.com/about.html" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var h = document.documentElement;
+        h.classList.add("js");
+        try {
+          var s = localStorage.getItem("tomoseek-lang");
+          var zh =
+            s === "zh" ||
+            (!s && (navigator.language || "").toLowerCase().indexOf("zh") === 0);
+          var l = zh ? "zh" : "en";
+          h.dataset.lang = l;
+          h.lang = zh ? "zh-CN" : "en";
+          var t = h.getAttribute(zh ? "data-title-zh" : "data-title-en");
+          if (t) document.title = t;
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,66 +50,379 @@
     />
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
-  <body class="en">
+  <body>
+    <a class="skip-link" href="#main">
+      <span data-en>Skip to content</span>
+      <span data-zh>跳至正文内容</span>
+    </a>
+
     <header class="site-header">
       <div class="wrap nav">
         <a class="brand" href="/">
-          <img src="/assets/mark.svg" alt="" width="26" height="26" />
-          TomoSeek
+          <svg
+            class="brand-icon"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M 26.94 12.45 A 11.5 11.5 0 1 1 19.55 5.06"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <ellipse
+              cx="16"
+              cy="16"
+              rx="11.6"
+              ry="4.8"
+              transform="rotate(-28 16 16)"
+              stroke="#0066FF"
+              stroke-width="1.9"
+            />
+            <circle cx="16" cy="16" r="1.9" fill="currentColor" />
+            <circle cx="26.24" cy="10.56" r="2.6" fill="#00A699" />
+          </svg>
+          <span>TomoSeek</span>
         </a>
-        <nav class="nav-links" aria-label="Primary">
-          <a href="/#products"><span data-en>Products</span><span data-zh>产品</span></a>
-          <a href="/about.html"><span data-en>About</span><span data-zh>关于</span></a>
-          <a href="/support.html"><span data-en>Support</span><span data-zh>支持</span></a>
+
+        <nav
+          id="primary-nav"
+          class="nav-links"
+          aria-label="Primary navigation"
+          data-aria-en="Primary navigation"
+          data-aria-zh="主导航"
+        >
+          <a href="/#products">
+            <span data-en>Products</span><span data-zh>产品</span>
+          </a>
+          <a href="/#approach">
+            <span data-en>Approach</span><span data-zh>理念</span>
+          </a>
+          <a href="/about.html" aria-current="page">
+            <span data-en>About</span><span data-zh>关于</span>
+          </a>
+          <a href="/support.html">
+            <span data-en>Support</span><span data-zh>支持</span>
+          </a>
         </nav>
+
         <div class="nav-actions">
-          <button class="lang-toggle" type="button" data-lang-toggle>EN / 中文</button>
-          <button class="menu-btn" type="button" data-menu aria-label="Menu">Menu</button>
+          <div
+            class="lang-switch"
+            role="group"
+            aria-label="Language"
+            data-aria-en="Language"
+            data-aria-zh="切换语言"
+          >
+            <button type="button" data-set-lang="en" lang="en" aria-pressed="true">
+              EN
+            </button>
+            <button
+              type="button"
+              data-set-lang="zh"
+              lang="zh-CN"
+              aria-pressed="false"
+            >
+              中
+            </button>
+          </div>
+          <button
+            class="menu-btn"
+            type="button"
+            data-menu
+            aria-controls="primary-nav"
+            aria-expanded="false"
+            aria-label="Open menu"
+            data-aria-open-en="Open menu"
+            data-aria-close-en="Close menu"
+            data-aria-open-zh="打开菜单"
+            data-aria-close-zh="关闭菜单"
+          >
+            <span class="menu-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+          </button>
         </div>
       </div>
     </header>
 
-    <main class="wrap">
-      <div class="page-hero">
-        <h1><span data-en>About TomoSeek</span><span data-zh>关于探明</span></h1>
-        <p>
-          <span data-en>Explore the future. Create what’s possible.</span>
-          <span data-zh>探索未来，创造可能。</span>
-        </p>
-      </div>
-      <div class="prose">
-        <p>
-          <span data-en
-            >TomoSeek is an independent technology brand focused on artificial
-            intelligence and frontier science. We build and ship apps, efficiency
-            tools, and experimental digital products for people who care about
-            quality and clarity.</span
-          >
-          <span data-zh
-            >TomoSeek（探明）是一个专注于人工智能与前沿科技的独立科技品牌。我们持续推出
-            AI 产品、效率工具与创新型数字产品，服务看重品质与清晰体验的用户。</span
-          >
-        </p>
-        <p>
-          <span data-en
-            >Our aim is simple: turn emerging tech into something you can use
-            today—without the noise.</span
-          >
-          <span data-zh
-            >我们的目标很简单：把新兴技术变成你今天就能用的东西——少一点噪音，多一点价值。</span
-          >
-        </p>
-      </div>
+    <main id="main" tabindex="-1">
+      <section class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span data-en>About / Brand</span>
+            <span data-zh>关于 / 品牌故事</span>
+          </p>
+          <h1>
+            <span data-en>About TomoSeek</span>
+            <span data-zh>关于 TomoSeek（探明）</span>
+          </h1>
+          <p>
+            <span data-en>
+              Explore the future. Create what’s possible. Bring tomorrow into today.
+            </span>
+            <span data-zh>
+              探索未来，创造可能——把明天带进今天。
+            </span>
+          </p>
+        </div>
+      </section>
+
+      <section class="page-body">
+        <div class="wrap">
+          <div class="story-layout">
+            <div class="prose">
+              <p>
+                <span data-en>
+                  <strong>TomoSeek</strong> is an independent technology brand
+                  dedicated to artificial intelligence and frontier software. We
+                  design and build apps, productivity utilities, and innovative
+                  digital products for people around the world who value clarity,
+                  speed, and craft.
+                </span>
+                <span data-zh>
+                  <strong>TomoSeek（探明）</strong>是一个专注于人工智能与前沿软件的独立科技品牌。我们面向全球用户，持续打造兼具清晰体验、敏捷性能与实用价值的独立应用、效率工具与创新型数字产品。
+                </span>
+              </p>
+              <p>
+                <span data-en>
+                  Breakthrough technology often arrives wrapped in complexity and
+                  hype. Our work lives in the space between research and daily
+                  life—distilling emerging capabilities into quiet, dependable
+                  tools that anyone can pick up in seconds.
+                </span>
+                <span data-zh>
+                  前沿技术常常伴随着高门槛与信息噪音。我们的工作位于技术突破与真实日常之间——把复杂的新能力提纯为冷静、可靠、上手即用的数字工具，让每个人都能轻松受益于技术演进。
+                </span>
+              </p>
+              <p>
+                <span data-en>
+                  As an independent brand, we ship intentionally rather than
+                  chasing bloat. Every product published on tomoseek.com is built
+                  for long-term utility and respect for the people who use it.
+                </span>
+                <span data-zh>
+                  作为独立科技品牌，我们拒绝功能堆砌与短期噱头。每一款发布在 tomoseek.com 下的产品，都以长期可用性与对用户的尊重作为第一准则。
+                </span>
+              </p>
+            </div>
+
+            <aside class="spec-card" aria-label="Brand overview" data-aria-en="Brand overview" data-aria-zh="品牌概览">
+              <h2>
+                <span data-en>Brand Profile</span>
+                <span data-zh>品牌档案</span>
+              </h2>
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt><span data-en>Brand</span><span data-zh>品牌名称</span></dt>
+                  <dd>
+                    <span data-en>TomoSeek</span>
+                    <span data-zh>TomoSeek（探明）</span>
+                  </dd>
+                </div>
+                <div class="spec-row">
+                  <dt><span data-en>Tagline</span><span data-zh>品牌标语</span></dt>
+                  <dd>
+                    <span data-en>Bring tomorrow into today.</span>
+                    <span data-zh>把明天带进今天。</span>
+                  </dd>
+                </div>
+                <div class="spec-row">
+                  <dt><span data-en>Built For</span><span data-zh>服务人群</span></dt>
+                  <dd>
+                    <span data-en>Global users, builders, creators &amp; knowledge workers</span>
+                    <span data-zh>全球互联网用户、开发者、创作者与知识工作者</span>
+                  </dd>
+                </div>
+                <div class="spec-row">
+                  <dt><span data-en>Portal</span><span data-zh>官方门户</span></dt>
+                  <dd>tomoseek.com</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+
+          <div class="pillars-block">
+            <h2>
+              <span data-en>What guides our work</span>
+              <span data-zh>驱动我们持续造品的三个支点</span>
+            </h2>
+            <div class="principles">
+              <div class="principle">
+                <span class="principle-num">01</span>
+                <h3>
+                  <span data-en>Lower the threshold</span>
+                  <span data-zh>降低技术门槛</span>
+                </h3>
+                <p>
+                  <span data-en>
+                    Powerful AI should feel effortless, transparent, and
+                    immediately useful—never intimidating.
+                  </span>
+                  <span data-zh>
+                    强大的 AI 与新技术应当直觉、透明、触手可及，而不是充满术语与配置负担。
+                  </span>
+                </p>
+              </div>
+              <div class="principle">
+                <span class="principle-num">02</span>
+                <h3>
+                  <span data-en>Design with restraint</span>
+                  <span data-zh>克制的工程美学</span>
+                </h3>
+                <p>
+                  <span data-en>
+                    Every screen, control, and transition earns its place. Fewer
+                    distractions create space for real work.
+                  </span>
+                  <span data-zh>
+                    每一个界面元素与微交互都服务于核心任务，用克制与留白为用户的专注腾出空间。
+                  </span>
+                </p>
+              </div>
+              <div class="principle">
+                <span class="principle-num">03</span>
+                <h3>
+                  <span data-en>Build for the long run</span>
+                  <span data-zh>长期主义产品矩阵</span>
+                </h3>
+                <p>
+                  <span data-en>
+                    TomoSeek is a lasting home for multiple focused apps,
+                    maintained with care and honest communication.
+                  </span>
+                  <span data-zh>
+                    TomoSeek 是一个面向长期的多产品品牌门户，每一款应用都将获得持续维护与坦诚沟通。
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="closing-loop">
+            <div>
+              <h2>
+                <span data-en>See what we’re building</span>
+                <span data-zh>了解我们正在打造的产品</span>
+              </h2>
+              <p>
+                <span data-en>
+                  Browse upcoming releases or reach out directly with ideas and
+                  inquiries.
+                </span>
+                <span data-zh>
+                  浏览即将上线的产品动态，或直接与我们取得联系。
+                </span>
+              </p>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/#products">
+                <span data-en>Explore products</span>
+                <span data-zh>探索产品</span>
+                <svg
+                  class="btn-arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="/support.html">
+                <span data-en>Contact &amp; Support</span>
+                <span data-zh>联系与支持</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0">
-          <span>© TomoSeek</span>
-          <a href="/privacy.html"><span data-en>Privacy</span><span data-zh>隐私政策</span></a>
+    <div class="site-footer-vessel">
+      <footer class="site-footer">
+        <div class="wrap">
+          <div class="footer-grid">
+            <div>
+              <a class="footer-brand" href="/">
+                <svg
+                  class="brand-icon"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M 26.94 12.45 A 11.5 11.5 0 1 1 19.55 5.06"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+                  <ellipse
+                    cx="16"
+                    cy="16"
+                    rx="11.6"
+                    ry="4.8"
+                    transform="rotate(-28 16 16)"
+                    stroke="#4D94FF"
+                    stroke-width="1.9"
+                  />
+                  <circle cx="16" cy="16" r="1.9" fill="currentColor" />
+                  <circle cx="26.24" cy="10.56" r="2.6" fill="#00E5CC" />
+                </svg>
+                <span>TomoSeek</span>
+              </a>
+              <p class="footer-copy">
+                <span data-en>Bring tomorrow into today.</span>
+                <span data-zh>把明天带进今天。</span>
+              </p>
+            </div>
+
+            <div class="footer-col">
+              <h4><span data-en>Navigate</span><span data-zh>导航</span></h4>
+              <a href="/#products">
+                <span data-en>Products</span><span data-zh>产品</span>
+              </a>
+              <a href="/#approach">
+                <span data-en>Approach</span><span data-zh>理念</span>
+              </a>
+              <a href="/about.html" aria-current="page">
+                <span data-en>About</span><span data-zh>关于</span>
+              </a>
+            </div>
+
+            <div class="footer-col">
+              <h4><span data-en>Resources</span><span data-zh>支持与合规</span></h4>
+              <a href="/support.html">
+                <span data-en>Support</span><span data-zh>技术支持</span>
+              </a>
+              <a href="/privacy.html">
+                <span data-en>Privacy Policy</span><span data-zh>隐私政策</span>
+              </a>
+              <a href="mailto:hello@tomoseek.com">hello@tomoseek.com</a>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>
+              <span data-en>© <span data-year>2026</span> TomoSeek. All rights reserved.</span>
+              <span data-zh>© <span data-year>2026</span> TomoSeek 保留所有权利。</span>
+            </span>
+            <span class="footer-domain">tomoseek.com</span>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
+
     <script src="/js/main.js"></script>
   </body>
 </html>

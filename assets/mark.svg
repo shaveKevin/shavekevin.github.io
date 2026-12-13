@@ -1,7 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-  <circle cx="60" cy="60" r="46" stroke="#071A45" stroke-width="1.5" opacity="0.35"/>
-  <circle cx="60" cy="60" r="30" stroke="#0066FF" stroke-width="1.75" opacity="0.85"/>
-  <circle cx="60" cy="60" r="4.5" fill="#00E5CC"/>
-  <circle cx="90" cy="60" r="3.2" fill="#0066FF"/>
-  <circle cx="38" cy="82" r="2.4" fill="#00E5CC" opacity="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .ring-outer { stroke: #071A45; }
+    .ring-orbit { stroke: #0066FF; }
+    .beacon-main { fill: #00A699; }
+    .core-dot { fill: #071A45; }
+    @media (prefers-color-scheme: dark) {
+      .ring-outer { stroke: #FFFFFF; }
+      .ring-orbit { stroke: #4D94FF; }
+      .beacon-main { fill: #00E5CC; }
+      .core-dot { fill: #FFFFFF; }
+    }
+  </style>
+  <!-- Open calibration outer ring (r=11.5, gap from -18deg to -72deg facing tomorrow) -->
+  <path
+    class="ring-outer"
+    d="M 26.94 12.45 A 11.5 11.5 0 1 1 19.55 5.06"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+  <!-- Single tilted elliptical orbital path (-28deg) -->
+  <ellipse
+    class="ring-orbit"
+    cx="16"
+    cy="16"
+    rx="11.6"
+    ry="4.8"
+    transform="rotate(-28 16 16)"
+    stroke-width="1.9"
+  />
+  <!-- Center nucleus -->
+  <circle class="core-dot" cx="16" cy="16" r="1.9" />
+  <!-- Exploration beacon positioned precisely on the -28deg ecliptic apsis (t=0) -->
+  <circle class="beacon-main" cx="26.24" cy="10.56" r="2.6" />
 </svg>

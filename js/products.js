@@ -4,15 +4,15 @@
  * Schema per product item (supports 0 -> 1 -> N products smoothly):
  * {
  *   id: "product-01",
- *   index: "01",                         // Specimen plate index when visual is null
+ *   index: "01",
  *   status: "building",                  // "live" | "beta" | "building"
- *   featured: true,                      // Featured spotlight slot
+ *   featured: true,
  *   name: { en: "...", zh: "..." },
  *   tagline: { en: "...", zh: "..." },
  *   summary: { en: "...", zh: "..." },
- *   tags: [{ en: "AI", zh: "AI" }],      // Verified category/attribute tags only
- *   platforms: [],                       // Only populate when confirmed (e.g. ["iOS", "macOS", "Web"])
- *   visual: null,                        // null -> Specimen Plate; or { src, alt: { en, zh } }
+ *   tags: [{ en: "AI", zh: "AI" }],
+ *   platforms: [],                       // Populate when confirmed (e.g. ["iOS", "macOS", "Web"])
+ *   visual: null,                        // null -> Optical Radar Specimen; or { src, alt: { en, zh } }
  *   actions: [
  *     {
  *       kind: "notify",                  // "primary" | "secondary" | "detail" | "appstore" | "googleplay" | "web" | "notify"
@@ -21,8 +21,8 @@
  *       external: false
  *     }
  *   ],
- *   supportUrl: null,                    // Optional product help URL
- *   privacyUrl: null                     // Optional product-specific privacy notice URL
+ *   supportUrl: null,
+ *   privacyUrl: null
  * }
  */
 (() => {
@@ -41,8 +41,8 @@
         zh: "一款面向日常思考与高效执行的原生 AI 工具。",
       },
       summary: {
-        en: "We are shaping the first release under TomoSeek with an emphasis on speed, calm interaction, and practical utility. Product details and direct download links will publish here on launch day.",
-        zh: "TomoSeek 首款产品正在紧锣密鼓地打磨，聚焦流畅速度、冷静交互与真实实用价值。正式发布后，产品详情与直接下载入口将第一时间在此上线。",
+        en: "We are shaping the first release under TomoSeek with an emphasis on speed, precision interaction, and practical utility. Product details and direct download links will publish here on launch day.",
+        zh: "TomoSeek 首款产品正在紧锣密鼓地打磨，聚焦极致速度、精密交互与真实实用价值。正式发布后，产品详情与直接下载入口将第一时间在此上线。",
       },
       tags: [{ en: "AI", zh: "AI" }],
       platforms: [],
@@ -65,7 +65,7 @@
   const STATUS_COPY = {
     live: { en: "Available", zh: "已上线", plate: "LIVE" },
     beta: { en: "Public Beta", zh: "公测中", plate: "PUBLIC BETA" },
-    building: { en: "In Active Build", zh: "研发中", plate: "IN ACTIVE BUILD" },
+    building: { en: "In Active Build", zh: "研发中", plate: "ACTIVE BUILD" },
   };
 
   function el(tag, className, attrs) {
@@ -128,34 +128,41 @@
     }
 
     const plate = el("div", "specimen-plate", { "aria-hidden": "true" });
+    plate.appendChild(el("div", "radar-visual"));
+
     const top = el("div", "specimen-top");
     const code = el("span", "specimen-code");
-    code.textContent = "TOMOSEEK / SPECIMEN";
+    code.textContent = "TOMOSEEK // LAB";
     const statusInfo = STATUS_COPY[product.status] || STATUS_COPY.building;
     const beacon = el("span", "status-beacon");
     beacon.textContent = statusInfo.plate;
     top.appendChild(code);
     top.appendChild(beacon);
 
+    const center = el("div", "specimen-center");
     const num = el("div", "specimen-num");
     num.textContent = product.index || "01";
+    const sub = el("div", "specimen-sub");
+    sub.textContent = "SIGNAL // AI-NATIVE";
+    center.appendChild(num);
+    center.appendChild(sub);
 
     const foot = el("div", "specimen-foot");
     const left = el("span");
-    left.textContent = "PORTAL RELEASE " + (product.index || "01");
+    left.textContent = "RELEASE " + (product.index || "01");
     const right = el("span");
     right.textContent = "TOMOSEEK.COM";
     foot.appendChild(left);
     foot.appendChild(right);
 
     plate.appendChild(top);
-    plate.appendChild(num);
+    plate.appendChild(center);
     plate.appendChild(foot);
     return plate;
   }
 
   function buildProductArticle(product, layoutClass) {
-    const article = el("article", layoutClass, {
+    const article = el("article", "tech-card " + layoutClass, {
       id: "product-" + product.id,
       "data-reveal": "",
     });
@@ -255,21 +262,16 @@
       (p) => p.status === "live" || p.status === "beta"
     );
     const buildingItems = PRODUCTS.filter((p) => p.status === "building");
-
-    // 0 -> 1 -> N layout rules
     const frag = document.createDocumentFragment();
 
     if (liveItems.length === 0) {
-      // 0 live: render primary building spotlight
       const spotlight = buildingItems.find((p) => p.featured) || buildingItems[0];
       if (spotlight) {
         frag.appendChild(buildProductArticle(spotlight, "product-spotlight"));
       }
     } else if (liveItems.length === 1) {
-      // 1 live: promote live product to spotlight; show building item subtly if needed
       frag.appendChild(buildProductArticle(liveItems[0], "product-spotlight"));
     } else {
-      // 2+ live: responsive multi-card grid (featured spans full width when odd)
       const grid = el("div", "products-grid-multi");
       const sorted = [...liveItems].sort(
         (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
@@ -285,7 +287,6 @@
       });
       frag.appendChild(grid);
 
-      // Hide pre-launch Focus Areas when 2+ live products are shipping
       const focusAreas = document.getElementById("focus-areas");
       if (focusAreas) focusAreas.hidden = true;
     }

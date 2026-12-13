@@ -2,6 +2,7 @@
 <html
   lang="en"
   data-lang="en"
+  data-theme="dark"
   data-title-en="TomoSeek — Bring tomorrow into today"
   data-title-zh="TomoSeek 探明 — 把明天带进今天"
 >
@@ -13,7 +14,7 @@
       name="description"
       content="TomoSeek is an independent technology brand exploring AI and frontier tech—turning tomorrow into simple, useful, human products."
     />
-    <meta name="theme-color" content="#071A45" />
+    <meta name="theme-color" content="#030917" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TomoSeek" />
     <meta property="og:title" content="TomoSeek — Bring tomorrow into today" />
@@ -35,12 +36,13 @@
         var h = document.documentElement;
         h.classList.add("js");
         try {
+          var th = localStorage.getItem("tomoseek-theme");
+          if (th === "light" || th === "dark") h.dataset.theme = th;
           var s = localStorage.getItem("tomoseek-lang");
           var zh =
             s === "zh" ||
             (!s && (navigator.language || "").toLowerCase().indexOf("zh") === 0);
-          var l = zh ? "zh" : "en";
-          h.dataset.lang = l;
+          h.dataset.lang = zh ? "zh" : "en";
           h.lang = zh ? "zh-CN" : "en";
           var t = h.getAttribute(zh ? "data-title-zh" : "data-title-en");
           if (t) document.title = t;
@@ -83,7 +85,7 @@
               rx="11.6"
               ry="4.8"
               transform="rotate(-28 16 16)"
-              stroke="var(--brand-orbit, #0066FF)"
+              stroke="var(--brand-orbit)"
               stroke-width="1.9"
             />
             <circle cx="16" cy="16" r="1.9" fill="currentColor" />
@@ -91,7 +93,7 @@
               cx="26.24"
               cy="10.56"
               r="2.6"
-              fill="var(--brand-beacon, #00A699)"
+              fill="var(--brand-beacon)"
             />
           </svg>
           <span>TomoSeek</span>
@@ -139,6 +141,42 @@
             </button>
           </div>
           <button
+            class="theme-btn"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch to light mode"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6" />
+              <path
+                d="M10 2.5v2m0 11v2m7.5-7.5h-2m-11 0h-2m12.8-5.3-1.4 1.4m-7.8 7.8-1.4 1.4m0-10.6 1.4 1.4m7.8 7.8 1.4 1.4"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M15.6 12.6A6.5 6.5 0 0 1 7.4 4.4a6.6 6.6 0 1 0 8.2 8.2Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <button
             class="menu-btn"
             type="button"
             data-menu
@@ -161,9 +199,13 @@
 
     <main id="main" tabindex="-1">
       <section class="hero">
+        <div class="hero-bg-grid" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">
+            <p class="tech-pill">
+              <span class="tech-pill-dot" aria-hidden="true"></span>
               <span data-en>TomoSeek · Independent Tech Brand</span>
               <span data-zh>TomoSeek · 探明 · 独立科技品牌</span>
             </p>
@@ -174,10 +216,10 @@
             <p class="hero-lead">
               <span data-en>
                 We turn artificial intelligence and frontier technology into
-                simple, useful, human products built for everyday work and life.
+                fast, precise, human products built for everyday work and life.
               </span>
               <span data-zh>
-                我们将人工智能与前沿科技转化为简单、实用、有温度的产品，降低新技术的使用门槛，服务真实的日常工作与生活。
+                我们将人工智能与前沿科技转化为高速、精密、有温度的产品，降低新技术的使用门槛，服务真实的日常工作与生活。
               </span>
             </p>
             <div class="cta-row">
@@ -208,175 +250,94 @@
           </div>
 
           <div class="hero-visual">
-            <div class="orbit-instrument" id="hero-orbit">
-              <svg
-                viewBox="0 0 400 400"
-                fill="none"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <!-- Subtle precision coordinate axes -->
-                <line
-                  x1="200"
-                  y1="26"
-                  x2="200"
-                  y2="46"
-                  stroke="#071A45"
-                  stroke-opacity="0.22"
-                  stroke-width="1"
-                />
-                <line
-                  x1="200"
-                  y1="354"
-                  x2="200"
-                  y2="374"
-                  stroke="#071A45"
-                  stroke-opacity="0.22"
-                  stroke-width="1"
-                />
-                <line
-                  x1="26"
-                  y1="200"
-                  x2="46"
-                  y2="200"
-                  stroke="#071A45"
-                  stroke-opacity="0.22"
-                  stroke-width="1"
-                />
-                <line
-                  x1="354"
-                  y1="200"
-                  x2="374"
-                  y2="200"
-                  stroke="#071A45"
-                  stroke-opacity="0.22"
-                  stroke-width="1"
-                />
+            <div class="orbit-stage-frame" aria-hidden="true">
+              <canvas
+                id="orbit-canvas"
+                class="orbit-canvas"
+                width="460"
+                height="460"
+              ></canvas>
+              <div class="hud-reticle">
+                <span class="hud-corner hud-tl"></span>
+                <span class="hud-corner hud-tr"></span>
+                <span class="hud-corner hud-bl"></span>
+                <span class="hud-corner hud-br"></span>
+                <span class="hud-readout hud-readout-top">−28.0° // ORBITAL CORE</span>
+                <span class="hud-readout hud-readout-bottom">SIGNAL // LOCKED</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-                <!-- Outer open calibration ring (r=146, open gate facing upper-right) -->
-                <path
-                  d="M 338.85 154.88 A 146 146 0 1 1 254.69 64.63"
-                  stroke="#071A45"
-                  stroke-opacity="0.22"
-                  stroke-width="1.35"
-                  stroke-linecap="round"
-                />
-
-                <!-- Inner reference orbit -->
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="82"
-                  stroke="#071A45"
-                  stroke-opacity="0.12"
-                  stroke-width="1"
-                  stroke-dasharray="3 5"
-                />
-
-                <!-- Single -28deg tilted elliptical ecliptic path -->
-                <ellipse
-                  cx="200"
-                  cy="200"
-                  rx="164"
-                  ry="64"
-                  transform="rotate(-28 200 200)"
-                  stroke="#0066FF"
-                  stroke-opacity="0.72"
-                  stroke-width="1.5"
-                />
-
-                <!-- Center calibration nucleus -->
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="10"
-                  fill="#FFFFFF"
-                  stroke="#071A45"
-                  stroke-opacity="0.26"
-                  stroke-width="1.25"
-                />
-                <circle cx="200" cy="200" r="3.6" fill="#071A45" />
-
-                <!-- Outer circular counter-beacon -->
-                <circle
-                  id="orbit-beacon-outer"
-                  cx="84.80"
-                  cy="289.70"
-                  r="4.2"
-                  fill="#00A699"
-                  stroke="#FFFFFF"
-                  stroke-width="1.5"
-                />
-
-                <!-- Ecliptic primary exploration beacon (exact parametric motion) -->
-                <circle
-                  id="orbit-halo-ecliptic"
-                  cx="337.08"
-                  cy="114.13"
-                  r="11"
-                  fill="#0066FF"
-                  fill-opacity="0.14"
-                />
-                <circle
-                  id="orbit-beacon-ecliptic"
-                  cx="337.08"
-                  cy="114.13"
-                  r="5.2"
-                  fill="#0066FF"
-                />
-
-                <!-- Minimal instrument caption -->
-                <text
-                  x="278"
-                  y="62"
-                  fill="#465775"
-                  font-family="SF Mono, ui-monospace, Menlo, monospace"
-                  font-size="10"
-                  letter-spacing="1.2"
-                >
-                  −28° ORBIT
-                </text>
-              </svg>
+        <div class="telemetry-bar">
+          <div class="wrap telemetry-items">
+            <div class="telemetry-item">
+              <span class="telemetry-dot" aria-hidden="true"></span>
+              <span>
+                <span data-en>FOCUS</span><span data-zh>方向</span> //
+                <strong><span data-en>AI &amp; Frontier Tech</span><span data-zh>AI 与前沿科技</span></strong>
+              </span>
+            </div>
+            <div class="telemetry-item">
+              <span>
+                <span data-en>PORTAL</span><span data-zh>门户</span> //
+                <strong>tomoseek.com</strong>
+              </span>
+            </div>
+            <div class="telemetry-item">
+              <span>
+                <span data-en>MODE</span><span data-zh>模式</span> //
+                <strong><span data-en>Independent Brand</span><span data-zh>独立科技研发</span></strong>
+              </span>
+            </div>
+            <div class="telemetry-item">
+              <span>
+                <span data-en>RELEASE 01</span><span data-zh>首款产品</span> //
+                <strong><span data-en>In Active Build</span><span data-zh>研发推进中</span></strong>
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section section-soft" id="products">
+      <section class="section section-band" id="products">
         <div class="wrap">
           <div class="section-head">
-            <div class="section-head-copy">
-              <p class="section-index">
-                <span data-en>01 / Products</span>
-                <span data-zh>01 / 旗下产品</span>
-              </p>
-              <h2>
-                <span data-en>Built to ship, built to last</span>
-                <span data-zh>面向日常的独立数字产品</span>
-              </h2>
-              <p>
-                <span data-en>
-                  Independent apps and AI tools released under TomoSeek. Every
-                  release lands here with direct access and clear documentation.
-                </span>
-                <span data-zh>
-                  TomoSeek 旗下将持续推出 AI 应用、效率工具与创新型数字产品，每款产品均在此提供详情与获取入口。
-                </span>
-              </p>
-            </div>
+            <p class="section-index">
+              <span data-en>01 / Products</span>
+              <span data-zh>01 / 旗下产品</span>
+            </p>
+            <h2>
+              <span data-en>Built to ship, engineered to last</span>
+              <span data-zh>面向未来的独立数字产品矩阵</span>
+            </h2>
+            <p>
+              <span data-en>
+                Independent AI apps and precision utilities released under
+                TomoSeek. Every release lands here with direct access and clear
+                documentation.
+              </span>
+              <span data-zh>
+                TomoSeek 旗下将持续推出 AI 原生应用、效率工具与创新型数字产品，每款产品均在此提供详情与直接获取入口。
+              </span>
+            </p>
           </div>
 
-          <!-- Static HTML fallback (zero CLS & full SEO); progressively enhanced by js/products.js -->
+          <!-- Static HTML fallback; progressively enhanced by js/products.js -->
           <div class="products-stage" id="products-root">
-            <article class="product-spotlight" id="product-product-01" data-reveal>
+            <article class="tech-card product-spotlight" id="product-product-01" data-reveal>
               <div class="specimen-plate" aria-hidden="true">
+                <div class="radar-visual"></div>
                 <div class="specimen-top">
-                  <span class="specimen-code">TOMOSEEK / SPECIMEN</span>
-                  <span class="status-beacon">IN ACTIVE BUILD</span>
+                  <span class="specimen-code">TOMOSEEK // LAB</span>
+                  <span class="status-beacon">ACTIVE BUILD</span>
                 </div>
-                <div class="specimen-num">01</div>
+                <div class="specimen-center">
+                  <div class="specimen-num">01</div>
+                  <div class="specimen-sub">SIGNAL // AI-NATIVE</div>
+                </div>
                 <div class="specimen-foot">
-                  <span>PORTAL RELEASE 01</span>
+                  <span>RELEASE 01</span>
                   <span>TOMOSEEK.COM</span>
                 </div>
               </div>
@@ -407,12 +368,12 @@
                   <p class="product-summary">
                     <span data-en>
                       We are shaping the first release under TomoSeek with an
-                      emphasis on speed, calm interaction, and practical utility.
-                      Product details and direct download links will publish here
-                      on launch day.
+                      emphasis on speed, precision interaction, and practical
+                      utility. Product details and direct download links will
+                      publish here on launch day.
                     </span>
                     <span data-zh>
-                      TomoSeek 首款产品正在紧锣密鼓地打磨，聚焦流畅速度、冷静交互与真实实用价值。正式发布后，产品详情与直接下载入口将第一时间在此上线。
+                      TomoSeek 首款产品正在紧锣密鼓地打磨，聚焦极致速度、精密交互与真实实用价值。正式发布后，产品详情与直接下载入口将第一时间在此上线。
                     </span>
                   </p>
                 </div>
@@ -443,39 +404,74 @@
 
           <div class="focus-areas" id="focus-areas" data-reveal>
             <p class="focus-label">
-              <span data-en>Focus areas</span>
-              <span data-zh>核心研发方向</span>
+              <span data-en>Research &amp; Product Tracks</span>
+              <span data-zh>核心研发赛道</span>
             </p>
             <div class="focus-grid">
-              <div class="focus-item">
-                <h3>
-                  <span data-en>AI &amp; Cognitive Tools</span>
-                  <span data-zh>AI 与认知辅助工具</span>
-                </h3>
-                <p>
-                  <span data-en>
-                    Translating frontier models into focused interfaces for
-                    research, writing, coding, and knowledge work.
-                  </span>
-                  <span data-zh>
-                    将前沿大模型能力转化为专注、低干扰的交互界面，服务研究、创作、开发与知识工作。
-                  </span>
-                </p>
+              <div class="tech-card focus-card">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" />
+                    <path
+                      d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3>
+                    <span data-en>AI &amp; Cognitive Tools</span>
+                    <span data-zh>AI 与认知辅助工具</span>
+                  </h3>
+                  <p>
+                    <span data-en>
+                      Translating frontier models into focused interfaces for
+                      research, writing, coding, and high-signal knowledge work.
+                    </span>
+                    <span data-zh>
+                      将前沿大模型能力转化为专注、低干扰的交互界面，服务研究、创作、开发与高密度知识工作。
+                    </span>
+                  </p>
+                </div>
               </div>
-              <div class="focus-item">
-                <h3>
-                  <span data-en>Everyday Utilities</span>
-                  <span data-zh>轻量高质感效率应用</span>
-                </h3>
-                <p>
-                  <span data-en>
-                    Fast, quiet, single-purpose apps crafted with restraint so
-                    they stay out of your way and earn daily trust.
-                  </span>
-                  <span data-zh>
-                    克制、迅捷、直奔主题的独立小工具，减少多余干扰，成为你每天愿意打开的可靠伙伴。
-                  </span>
-                </p>
+
+              <div class="tech-card focus-card">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect
+                      x="4"
+                      y="4"
+                      width="16"
+                      height="16"
+                      rx="3"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M9 12h6m-3-3v6"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3>
+                    <span data-en>Precision Everyday Utilities</span>
+                    <span data-zh>高质感精密效率应用</span>
+                  </h3>
+                  <p>
+                    <span data-en>
+                      Fast, quiet, single-purpose software engineered with
+                      restraint so it stays out of your way and earns daily trust.
+                    </span>
+                    <span data-zh>
+                      迅捷、克制、直奔主题的独立软件工具，消除冗余干扰，成为你每天顺手开启的可靠伙伴。
+                    </span>
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -485,66 +481,109 @@
       <section class="section" id="approach">
         <div class="wrap">
           <div class="section-head">
-            <div class="section-head-copy">
-              <p class="section-index">
-                <span data-en>02 / Approach</span>
-                <span data-zh>02 / 构建原则</span>
-              </p>
-              <h2>
-                <span data-en>Explore the frontier. Ship what people can use.</span>
-                <span data-zh>探索前沿，交付真正能用的产品</span>
-              </h2>
-            </div>
+            <p class="section-index">
+              <span data-en>02 / Approach</span>
+              <span data-zh>02 / 构建原则</span>
+            </p>
+            <h2>
+              <span data-en>Explore the frontier. Ship what people can use.</span>
+              <span data-zh>探索技术前沿，交付真正好用的产品</span>
+            </h2>
           </div>
 
           <div class="principles">
-            <div class="principle" data-reveal>
-              <span class="principle-num">01</span>
-              <h3>
-                <span data-en>Explore</span>
-                <span data-zh>探索信号</span>
-              </h3>
-              <p>
-                <span data-en>
-                  Stay close to breakthroughs in AI and computing, then separate
-                  lasting capability from passing noise.
-                </span>
-                <span data-zh>
-                  持续追踪人工智能与前沿计算突破，在喧嚣周期中甄别真正具有长期价值的技术信号。
-                </span>
-              </p>
+            <div class="tech-card principle-card" data-reveal>
+              <div class="principle-head">
+                <span class="principle-num">01 // EXPLORE</span>
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5" />
+                    <path
+                      d="m15.2 8.8-2 5.2-5.2 2 2-5.2 5.2-2Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3>
+                  <span data-en>Find the signal</span>
+                  <span data-zh>洞察真实信号</span>
+                </h3>
+                <p>
+                  <span data-en>
+                    Stay close to breakthroughs in AI and computing, separating
+                    durable capability from passing hype.
+                  </span>
+                  <span data-zh>
+                    紧跟人工智能与前沿计算突破，在喧嚣周期中甄别真正具备长期价值的技术信号。
+                  </span>
+                </p>
+              </div>
             </div>
-            <div class="principle" data-reveal>
-              <span class="principle-num">02</span>
-              <h3>
-                <span data-en>Distill</span>
-                <span data-zh>提纯落地</span>
-              </h3>
-              <p>
-                <span data-en>
-                  Lower the barrier to new technology. Prefer structural clarity
-                  and responsive craft over spectacle.
-                </span>
-                <span data-zh>
-                  将复杂的技术门槛压缩为直觉体验——用结构清晰与响应速度胜过浮夸炫技。
-                </span>
-              </p>
+
+            <div class="tech-card principle-card" data-reveal>
+              <div class="principle-head">
+                <span class="principle-num">02 // DISTILL</span>
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 6h16M7 12h10M10 18h4"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3>
+                  <span data-en>Compress complexity</span>
+                  <span data-zh>提纯复杂体验</span>
+                </h3>
+                <p>
+                  <span data-en>
+                    Lower the barrier to emerging tech. Prefer instant speed,
+                    structural clarity, and crisp interaction over noise.
+                  </span>
+                  <span data-zh>
+                    将前沿技术门槛压缩为直觉体验——用极速响应、清晰结构与精准交互胜过浮夸堆砌。
+                  </span>
+                </p>
+              </div>
             </div>
-            <div class="principle" data-reveal>
-              <span class="principle-num">03</span>
-              <h3>
-                <span data-en>Endure</span>
-                <span data-zh>保持温度</span>
-              </h3>
-              <p>
-                <span data-en>
-                  Respect user attention and privacy. Tools should feel calm,
-                  trustworthy, and genuinely helpful every day.
-                </span>
-                <span data-zh>
-                  尊重用户的注意力与隐私边界。好的工具应当冷静、可信，经得起真实日常的反复使用。
-                </span>
-              </p>
+
+            <div class="tech-card principle-card" data-reveal>
+              <div class="principle-head">
+                <span class="principle-num">03 // ENDURE</span>
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 3 5 6.5v5.2c0 4.3 2.9 8.1 7 9.3 4.1-1.2 7-5 7-9.3V6.5L12 3Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3>
+                  <span data-en>Keep it human</span>
+                  <span data-zh>冷静且有温度</span>
+                </h3>
+                <p>
+                  <span data-en>
+                    Respect attention and privacy. Every product should feel
+                    dependable, transparent, and built for real days.
+                  </span>
+                  <span data-zh>
+                    尊重用户的注意力与隐私边界。好的工具应当可靠、透明，并经得起真实日常的反复考验。
+                  </span>
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -577,7 +616,7 @@
 
           <div class="notify-actions">
             <a
-              class="btn btn-on-navy-primary"
+              class="btn btn-light"
               href="mailto:hello@tomoseek.com?subject=TomoSeek%20Launch%20Updates"
             >
               <span data-en>Email for updates</span>
@@ -599,7 +638,7 @@
               </svg>
             </a>
             <button
-              class="btn btn-on-navy-ghost"
+              class="btn btn-on-dark-ghost"
               type="button"
               data-copy-email="hello@tomoseek.com"
             >
@@ -636,7 +675,7 @@
                     rx="11.6"
                     ry="4.8"
                     transform="rotate(-28 16 16)"
-                    stroke="var(--brand-orbit-navy, #4D94FF)"
+                    stroke="#3B8BFF"
                     stroke-width="1.9"
                   />
                   <circle cx="16" cy="16" r="1.9" fill="currentColor" />
